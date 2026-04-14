@@ -1,0 +1,543 @@
+=======================================================
+OPENFAST GUI MODULE TEST REPORT
+Date: 2026-04-06 02:51:39
+=======================================================
+
+test_initial_base_fst_path_is_empty (tests.test_openfast_gui.TestAppInitialState.test_initial_base_fst_path_is_empty)
+Base FST path should be empty initially. ... FAIL
+test_initial_discovered_parameters_is_empty_dict (tests.test_openfast_gui.TestAppInitialState.test_initial_discovered_parameters_is_empty_dict)
+Discovered parameters should be empty dict. ... ok
+test_initial_distribution_var_is_grid_search (tests.test_openfast_gui.TestAppInitialState.test_initial_distribution_var_is_grid_search)
+Default distribution should be grid_search. ... FAIL
+test_initial_file_structure_is_empty_dict (tests.test_openfast_gui.TestAppInitialState.test_initial_file_structure_is_empty_dict)
+File structure should be empty dict. ... ok
+test_initial_geometry_cases_is_empty_list (tests.test_openfast_gui.TestAppInitialState.test_initial_geometry_cases_is_empty_list)
+Geometry cases should be empty list. ... ok
+test_initial_num_cases_is_10 (tests.test_openfast_gui.TestAppInitialState.test_initial_num_cases_is_10)
+Default number of cases should be 10. ... FAIL
+test_initial_output_dir_contains_test_cases (tests.test_openfast_gui.TestAppInitialState.test_initial_output_dir_contains_test_cases)
+Default output directory should contain 'test_cases'. ... FAIL
+test_initial_parameter_entries_is_empty_list (tests.test_openfast_gui.TestAppInitialState.test_initial_parameter_entries_is_empty_list)
+Parameter entries should be empty list. ... ok
+test_initial_post_processing_flags (tests.test_openfast_gui.TestAppInitialState.test_initial_post_processing_flags)
+Default post-processing flags should be set correctly. ... FAIL
+test_message_queue_created (tests.test_openfast_gui.TestAppInitialState.test_message_queue_created)
+Message queue should be a queue.Queue instance. ... ok
+test_num_threads_default_positive (tests.test_openfast_gui.TestAppInitialState.test_num_threads_default_positive)
+Default number of threads should be at least 1. ... ERROR
+test_tabs_dict_has_all_four_tabs (tests.test_openfast_gui.TestAppInitialState.test_tabs_dict_has_all_four_tabs)
+Tabs should have all four expected tab names. ... ok
+test_task_data_keys (tests.test_openfast_gui.TestAppInitialState.test_task_data_keys)
+Task data should have 'run' and 'post_proc' keys. ... ok
+test_cancel_browse_no_change (tests.test_openfast_gui.TestBrowseGeometryCSV.test_cancel_browse_no_change)
+Test cancelled browse doesn't change state. ... ok
+test_missing_required_columns_shows_error (tests.test_openfast_gui.TestBrowseGeometryCSV.test_missing_required_columns_shows_error)
+Test missing required columns shows error. ... FAIL
+test_valid_csv_populates_geometry_cases (tests.test_openfast_gui.TestBrowseGeometryCSV.test_valid_csv_populates_geometry_cases)
+Test valid CSV populates geometry cases. ... ok
+test_extra_kwargs_absorbed (tests.test_openfast_gui.TestCalculatePlatformProperties.test_extra_kwargs_absorbed)
+Test extra kwargs are absorbed without error. ... ok
+test_negative_radius_raises_value_error (tests.test_openfast_gui.TestCalculatePlatformProperties.test_negative_radius_raises_value_error)
+Test negative radius raises ValueError. ... ok
+test_valid_inputs_column_properties_present (tests.test_openfast_gui.TestCalculatePlatformProperties.test_valid_inputs_column_properties_present)
+Test column properties are present. ... ok
+test_valid_inputs_inertia_yaw (tests.test_openfast_gui.TestCalculatePlatformProperties.test_valid_inputs_inertia_yaw)
+Test yaw inertia value is correctly returned. ... ok
+test_valid_inputs_mooring_points_count (tests.test_openfast_gui.TestCalculatePlatformProperties.test_valid_inputs_mooring_points_count)
+Test mooring points count is 3. ... ok
+test_valid_inputs_return_correct_structure (tests.test_openfast_gui.TestCalculatePlatformProperties.test_valid_inputs_return_correct_structure)
+Test valid inputs return correct dictionary structure. ... ok
+test_valid_inputs_weight_value (tests.test_openfast_gui.TestCalculatePlatformProperties.test_valid_inputs_weight_value)
+Test weight value is correctly returned. ... ok
+test_zero_radius_does_not_crash (tests.test_openfast_gui.TestCalculatePlatformProperties.test_zero_radius_does_not_crash)
+Test zero radius does not crash. ... ok
+test_multiple_threads_no_messages_lost (tests.test_openfast_gui.TestConcurrencyAndQueue.test_multiple_threads_no_messages_lost)
+Test multiple threads don't lose messages. ... ok
+test_queue_empty_handled_gracefully (tests.test_openfast_gui.TestConcurrencyAndQueue.test_queue_empty_handled_gracefully)
+Test empty queue is handled gracefully. ... ok
+test_queue_put_get_fifo_order (tests.test_openfast_gui.TestConcurrencyAndQueue.test_queue_put_get_fifo_order)
+Test messages are retrieved in FIFO order. ... ok
+test_race_condition_logging_queue (tests.test_openfast_gui.TestConcurrencyAndQueue.test_race_condition_logging_queue)
+Stress test the message queue with multiple threads. ... ok
+test_task_data_progress_lock_thread_safety (tests.test_openfast_gui.TestConcurrencyAndQueue.test_task_data_progress_lock_thread_safety)
+Test progress lock provides thread safety. ... ERROR
+test_discovery_status_updated_after_discovery (tests.test_openfast_gui.TestDiscoverParameters.test_discovery_status_updated_after_discovery)
+Test discovery status is updated after discovery. ... FAIL
+test_existing_fst_populates_discovered_parameters (tests.test_openfast_gui.TestDiscoverParameters.test_existing_fst_populates_discovered_parameters)
+Test existing FST file populates discovered parameters. ... ok
+test_missing_fst_path_shows_error (tests.test_openfast_gui.TestDiscoverParameters.test_missing_fst_path_shows_error)
+Test missing FST path shows error. ... FAIL
+test_clear_parameters_empties_list (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_clear_parameters_empties_list)
+Test clear_parameters empties the list. ... ok
+test_copy_and_rewrite_paths_binary_file_copied_directly (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_copy_and_rewrite_paths_binary_file_copied_directly)
+Test binary files are copied directly. ... ok
+test_extract_unit_long_unit_ignored (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_extract_unit_long_unit_ignored)
+Test long unit is ignored. ... ok
+test_extract_unit_no_parens (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_extract_unit_no_parens)
+Test unit extraction with no parentheses. ... ok
+test_on_distribution_change_grid_disables_num_cases (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_on_distribution_change_grid_disables_num_cases)
+Test grid_search disables number of cases spinbox. ... FAIL
+test_on_distribution_change_sampling_enables_num_cases (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_on_distribution_change_sampling_enables_num_cases)
+Test latin_hypercube enables number of cases spinbox. ... ok
+test_rapid_fire_parameter_add_remove (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_rapid_fire_parameter_add_remove)
+Test rapid add/remove doesn't create duplicates. ... ok
+test_bool_false_parameter_parsed (tests.test_openfast_gui.TestExtractParametersFromFile.test_bool_false_parameter_parsed)
+Bool False parameter should be parsed correctly. ... ok
+test_bool_true_parameter_parsed (tests.test_openfast_gui.TestExtractParametersFromFile.test_bool_true_parameter_parsed)
+Bool True parameter should be parsed correctly. ... ok
+test_comment_line_ignored (tests.test_openfast_gui.TestExtractParametersFromFile.test_comment_line_ignored)
+Comment lines starting with ! should be ignored. ... ok
+test_default_value_skipped (tests.test_openfast_gui.TestExtractParametersFromFile.test_default_value_skipped)
+DEFAULT values should be skipped. ... ok
+test_description_extracted (tests.test_openfast_gui.TestExtractParametersFromFile.test_description_extracted)
+Description should be extracted from comment. ... ok
+test_empty_line_ignored (tests.test_openfast_gui.TestExtractParametersFromFile.test_empty_line_ignored)
+Empty lines should be ignored. ... ok
+test_empty_list_returns_empty_dict (tests.test_openfast_gui.TestExtractParametersFromFile.test_empty_list_returns_empty_dict)
+Empty list input should return empty dict. ... ok
+test_file_path_value_skipped (tests.test_openfast_gui.TestExtractParametersFromFile.test_file_path_value_skipped)
+File path values should be skipped. ... ok
+test_float_parameter_parsed (tests.test_openfast_gui.TestExtractParametersFromFile.test_float_parameter_parsed)
+Float parameter should be parsed correctly. ... ok
+test_int_switch_parsed (tests.test_openfast_gui.TestExtractParametersFromFile.test_int_switch_parsed)
+Integer with switch keyword should be parsed as int. ... ok
+test_malformed_line_no_crash (tests.test_openfast_gui.TestExtractParametersFromFile.test_malformed_line_no_crash)
+Malformed lines should not cause crash. ... ok
+test_option_string_parameter_parsed (tests.test_openfast_gui.TestExtractParametersFromFile.test_option_string_parameter_parsed)
+Option string parameter should be parsed correctly. ... ok
+test_reserved_keyword_name_skipped (tests.test_openfast_gui.TestExtractParametersFromFile.test_reserved_keyword_name_skipped)
+Reserved keywords as parameter names should be skipped. ... ok
+test_separator_line_ignored (tests.test_openfast_gui.TestExtractParametersFromFile.test_separator_line_ignored)
+Separator lines should be ignored. ... ok
+test_unit_extracted (tests.test_openfast_gui.TestExtractParametersFromFile.test_unit_extracted)
+Unit should be extracted from parentheses. ... ok
+test_variable_starts_with_digit_skipped (tests.test_openfast_gui.TestExtractParametersFromFile.test_variable_starts_with_digit_skipped)
+Variables starting with digit should be skipped. ... ok
+test_bool_false_format (tests.test_openfast_gui.TestFormatParameterLine.test_bool_false_format)
+Bool False should format as FALSE. ... ok
+test_bool_true_format (tests.test_openfast_gui.TestFormatParameterLine.test_bool_true_format)
+Bool True should format as TRUE. ... ok
+test_empty_line_returned_unchanged (tests.test_openfast_gui.TestFormatParameterLine.test_empty_line_returned_unchanged)
+Empty line should be returned unchanged. ... ok
+test_float_format (tests.test_openfast_gui.TestFormatParameterLine.test_float_format)
+Float format should replace value in line. ... ok
+test_int_format (tests.test_openfast_gui.TestFormatParameterLine.test_int_format)
+Int format should work. ... ok
+test_option_no_space_not_quoted (tests.test_openfast_gui.TestFormatParameterLine.test_option_no_space_not_quoted)
+Option without space should not be quoted. ... ok
+test_option_with_space_gets_quoted (tests.test_openfast_gui.TestFormatParameterLine.test_option_with_space_gets_quoted)
+Option with space should get quoted. ... ok
+test_copy_and_rewrite_paths_binary_file (tests.test_openfast_gui.TestGenerateTestCases.test_copy_and_rewrite_paths_binary_file)
+Test binary files are copied directly without rewriting. ... ERROR
+test_empty_parameter_entries_creates_single_case (tests.test_openfast_gui.TestGenerateTestCases.test_empty_parameter_entries_creates_single_case)
+Test empty parameter entries creates single dummy case. ... ok
+test_generates_correct_number_of_directories (tests.test_openfast_gui.TestGenerateTestCases.test_generates_correct_number_of_directories)
+Test correct number of directories generated. ... ok
+test_generates_summary_json (tests.test_openfast_gui.TestGenerateTestCases.test_generates_summary_json)
+Test summary JSON is generated. ... ok
+test_large_case_count_asks_confirmation (tests.test_openfast_gui.TestGenerateTestCases.test_large_case_count_asks_confirmation)
+Test large case count asks for confirmation. ... ok
+test_missing_fst_path_shows_error (tests.test_openfast_gui.TestGenerateTestCases.test_missing_fst_path_shows_error)
+Test missing FST path shows error. ... FAIL
+test_missing_parameters_and_geometry_shows_error (tests.test_openfast_gui.TestGenerateTestCases.test_missing_parameters_and_geometry_shows_error)
+Test missing parameters and geometry shows error. ... FAIL
+test_fallback_search_when_line_number_wrong (tests.test_openfast_gui.TestModifyParameterInFile.test_fallback_search_when_line_number_wrong)
+Test fallback search when line number is wrong. ... ok
+test_missing_file_logs_warning (tests.test_openfast_gui.TestModifyParameterInFile.test_missing_file_logs_warning)
+Test missing file logs warning but doesn't crash. ... ok
+test_modifies_parameter_at_correct_line (tests.test_openfast_gui.TestModifyParameterInFile.test_modifies_parameter_at_correct_line)
+Test parameter is modified at correct line. ... ok
+test_calculate_platform_properties_function_exists (tests.test_openfast_gui.TestModuleInit.test_calculate_platform_properties_function_exists)
+Verify the calculate_platform_properties function exists. ... ok
+test_gui_class_exists (tests.test_openfast_gui.TestModuleInit.test_gui_class_exists)
+Verify the OpenFASTTestCaseGUI class exists. ... ok
+test_module_imports_successfully (tests.test_openfast_gui.TestModuleInit.test_module_imports_successfully)
+Verify openfast_gui module imports without errors. ... ok
+test_bool_false_string (tests.test_openfast_gui.TestParseParameterValue.test_bool_false_string)
+Bool false string should parse correctly. ... ok
+test_bool_true_string (tests.test_openfast_gui.TestParseParameterValue.test_bool_true_string)
+Bool true string should parse correctly. ... ok
+test_default_returns_none (tests.test_openfast_gui.TestParseParameterValue.test_default_returns_none)
+DEFAULT returns None. ... ok
+test_float_string (tests.test_openfast_gui.TestParseParameterValue.test_float_string)
+Float string should parse correctly. ... ok
+test_integer_no_switch_returns_float (tests.test_openfast_gui.TestParseParameterValue.test_integer_no_switch_returns_float)
+Integer without switch keyword returns float. ... ok
+test_integer_with_switch_description (tests.test_openfast_gui.TestParseParameterValue.test_integer_with_switch_description)
+Integer with switch keyword should return int type. ... ok
+test_option_type_with_keyword (tests.test_openfast_gui.TestParseParameterValue.test_option_type_with_keyword)
+Option type with keyword in description. ... ok
+test_scientific_notation (tests.test_openfast_gui.TestParseParameterValue.test_scientific_notation)
+Scientific notation should parse correctly. ... ok
+test_unknown_string_returns_none (tests.test_openfast_gui.TestParseParameterValue.test_unknown_string_returns_none)
+Unknown string without option keyword returns None. ... ok
+test_csv_conversion_failure_halts_pipeline (tests.test_openfast_gui.TestPostProcessingSteps.test_csv_conversion_failure_halts_pipeline)
+Test CSV conversion failure halts pipeline. ... ok
+test_frequency_analysis_skipped_when_flag_false (tests.test_openfast_gui.TestPostProcessingSteps.test_frequency_analysis_skipped_when_flag_false)
+Test frequency analysis is skipped when flag is False. ... FAIL
+test_multiple_out_files_uses_first (tests.test_openfast_gui.TestPostProcessingSteps.test_multiple_out_files_uses_first)
+Test multiple .out files uses first with warning. ... FAIL
+test_no_out_file_returns_false (tests.test_openfast_gui.TestPostProcessingSteps.test_no_out_file_returns_false)
+Test missing .out file returns False. ... ok
+test_load_config_restores_base_fst_path (tests.test_openfast_gui.TestSaveLoadConfig.test_load_config_restores_base_fst_path)
+Test load_config restores base_fst_path. ... FAIL
+test_load_config_restores_distribution (tests.test_openfast_gui.TestSaveLoadConfig.test_load_config_restores_distribution)
+Test load_config restores distribution. ... FAIL
+test_save_config_no_params_shows_info (tests.test_openfast_gui.TestSaveLoadConfig.test_save_config_no_params_shows_info)
+Test save with no params shows info. ... ERROR
+test_save_config_writes_json (tests.test_openfast_gui.TestSaveLoadConfig.test_save_config_writes_json)
+Test save_config writes JSON file. ... ok
+
+======================================================================
+ERROR: test_num_threads_default_positive (tests.test_openfast_gui.TestAppInitialState.test_num_threads_default_positive)
+Default number of threads should be at least 1.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 135, in test_num_threads_default_positive
+    self.assertGreaterEqual(self.app.num_threads.get(), 1)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\case.py", line 1273, in assertGreaterEqual
+    if not a >= b:
+           ^^^^^^
+TypeError: '>=' not supported between instances of 'MagicMock' and 'int'
+
+======================================================================
+ERROR: test_task_data_progress_lock_thread_safety (tests.test_openfast_gui.TestConcurrencyAndQueue.test_task_data_progress_lock_thread_safety)
+Test progress lock provides thread safety.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 940, in test_task_data_progress_lock_thread_safety
+    t = threading.Thread(target=increcrementer)
+                                ^^^^^^^^^^^^^^
+NameError: name 'increcrementer' is not defined. Did you mean: 'incrementer'?
+
+======================================================================
+ERROR: test_copy_and_rewrite_paths_binary_file (tests.test_openfast_gui.TestGenerateTestCases.test_copy_and_rewrite_paths_binary_file)
+Test binary files are copied directly without rewriting.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 834, in test_copy_and_rewrite_paths_binary_file
+    result = self.app._copy_and_rewrite_paths(source, dest)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\..\openfast_gui.py", line 1162, in _copy_and_rewrite_paths
+    shutil.copy2(source_path, dest_path)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 460, in copy2
+    _winapi.CopyFile2(src_, dst_, flags)
+FileNotFoundError: [WinError 3] The system cannot find the path specified
+
+======================================================================
+ERROR: test_save_config_no_params_shows_info (tests.test_openfast_gui.TestSaveLoadConfig.test_save_config_no_params_shows_info)
+Test save with no params shows info.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1259, in test_save_config_no_params_shows_info
+    self.app.save_config()
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\..\openfast_gui.py", line 1647, in save_config
+    with open(filename, "w") as f_out: json.dump(config, f_out, indent=4)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type MagicMock is not JSON serializable
+
+======================================================================
+FAIL: test_initial_base_fst_path_is_empty (tests.test_openfast_gui.TestAppInitialState.test_initial_base_fst_path_is_empty)
+Base FST path should be empty initially.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 78, in test_initial_base_fst_path_is_empty
+    self.assertEqual(self.app.base_fst_path.get(), "")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != ''
+
+======================================================================
+FAIL: test_initial_distribution_var_is_grid_search (tests.test_openfast_gui.TestAppInitialState.test_initial_distribution_var_is_grid_search)
+Default distribution should be grid_search.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 106, in test_initial_distribution_var_is_grid_search
+    self.assertEqual(self.app.distribution_var.get(), "grid_search")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != 'grid_search'
+
+======================================================================
+FAIL: test_initial_num_cases_is_10 (tests.test_openfast_gui.TestAppInitialState.test_initial_num_cases_is_10)
+Default number of cases should be 10.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 86, in test_initial_num_cases_is_10
+    self.assertEqual(self.app.num_cases.get(), 10)
+AssertionError: <MagicMock name='mock.IntVar().get()' id='1776877321200'> != 10
+
+======================================================================
+FAIL: test_initial_output_dir_contains_test_cases (tests.test_openfast_gui.TestAppInitialState.test_initial_output_dir_contains_test_cases)
+Default output directory should contain 'test_cases'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 82, in test_initial_output_dir_contains_test_cases
+    self.assertIn("test_cases", self.app.output_dir.get())
+AssertionError: 'test_cases' not found in <MagicMock name='mock.StringVar().get()' id='1776871553312'>
+
+======================================================================
+FAIL: test_initial_post_processing_flags (tests.test_openfast_gui.TestAppInitialState.test_initial_post_processing_flags)
+Default post-processing flags should be set correctly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 113, in test_initial_post_processing_flags
+    self.assertFalse(self.app.run_frequency_analysis.get())
+AssertionError: <MagicMock name='mock.BooleanVar().get()' id='1776875100192'> is not false
+
+======================================================================
+FAIL: test_missing_required_columns_shows_error (tests.test_openfast_gui.TestBrowseGeometryCSV.test_missing_required_columns_shows_error)
+Test missing required columns shows error.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1170, in test_missing_required_columns_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+======================================================================
+FAIL: test_discovery_status_updated_after_discovery (tests.test_openfast_gui.TestDiscoverParameters.test_discovery_status_updated_after_discovery)
+Test discovery status is updated after discovery.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 615, in test_discovery_status_updated_after_discovery
+    self.assertIn("Discovered", status_text)
+AssertionError: 'Discovered' not found in <MagicMock name='mock.ttk.Label().cget()' id='1776904543824'>
+
+======================================================================
+FAIL: test_missing_fst_path_shows_error (tests.test_openfast_gui.TestDiscoverParameters.test_missing_fst_path_shows_error)
+Test missing FST path shows error.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 590, in test_missing_fst_path_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+======================================================================
+FAIL: test_on_distribution_change_grid_disables_num_cases (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_on_distribution_change_grid_disables_num_cases)
+Test grid_search disables number of cases spinbox.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1099, in test_on_distribution_change_grid_disables_num_cases
+    self.app.num_cases_spinbox.config.assert_called_with(state="disabled")
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 949, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: config(state='disabled')
+  Actual: config(state='normal')
+
+======================================================================
+FAIL: test_missing_fst_path_shows_error (tests.test_openfast_gui.TestGenerateTestCases.test_missing_fst_path_shows_error)
+Test missing FST path shows error.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 640, in test_missing_fst_path_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+======================================================================
+FAIL: test_missing_parameters_and_geometry_shows_error (tests.test_openfast_gui.TestGenerateTestCases.test_missing_parameters_and_geometry_shows_error)
+Test missing parameters and geometry shows error.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 652, in test_missing_parameters_and_geometry_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+======================================================================
+FAIL: test_frequency_analysis_skipped_when_flag_false (tests.test_openfast_gui.TestPostProcessingSteps.test_frequency_analysis_skipped_when_flag_false)
+Test frequency analysis is skipped when flag is False.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1042, in test_frequency_analysis_skipped_when_flag_false
+    self.assertFalse(result)
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_multiple_out_files_uses_first (tests.test_openfast_gui.TestPostProcessingSteps.test_multiple_out_files_uses_first)
+Test multiple .out files uses first with warning.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 993, in test_multiple_out_files_uses_first
+    self.assertFalse(result)
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_load_config_restores_base_fst_path (tests.test_openfast_gui.TestSaveLoadConfig.test_load_config_restores_base_fst_path)
+Test load_config restores base_fst_path.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1232, in test_load_config_restores_base_fst_path
+    self.assertEqual(self.app.base_fst_path.get(), "/test/Test.fst")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != '/test/Test.fst'
+
+======================================================================
+FAIL: test_load_config_restores_distribution (tests.test_openfast_gui.TestSaveLoadConfig.test_load_config_restores_distribution)
+Test load_config restores distribution.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1251, in test_load_config_restores_distribution
+    self.assertEqual(self.app.distribution_var.get(), "latin_hypercube")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != 'latin_hypercube'
+
+----------------------------------------------------------------------
+Ran 92 tests in 0.483s
+
+FAILED (failures=15, errors=4)
+
+=======================================================
+SUMMARY
+Tests Run: 92
+Errors: 4
+Failures: 15
+=======================================================
+
+ERRORS:
+- test_num_threads_default_positive (tests.test_openfast_gui.TestAppInitialState.test_num_threads_default_positive): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 135, in test_num_threads_default_positive
+    self.assertGreaterEqual(self.app.num_threads.get(), 1)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\case.py", line 1273, in assertGreaterEqual
+    if not a >= b:
+           ^^^^^^
+TypeError: '>=' not supported between instances of 'MagicMock' and 'int'
+
+- test_task_data_progress_lock_thread_safety (tests.test_openfast_gui.TestConcurrencyAndQueue.test_task_data_progress_lock_thread_safety): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 940, in test_task_data_progress_lock_thread_safety
+    t = threading.Thread(target=increcrementer)
+                                ^^^^^^^^^^^^^^
+NameError: name 'increcrementer' is not defined. Did you mean: 'incrementer'?
+
+- test_copy_and_rewrite_paths_binary_file (tests.test_openfast_gui.TestGenerateTestCases.test_copy_and_rewrite_paths_binary_file): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 834, in test_copy_and_rewrite_paths_binary_file
+    result = self.app._copy_and_rewrite_paths(source, dest)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\..\openfast_gui.py", line 1162, in _copy_and_rewrite_paths
+    shutil.copy2(source_path, dest_path)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 460, in copy2
+    _winapi.CopyFile2(src_, dst_, flags)
+FileNotFoundError: [WinError 3] The system cannot find the path specified
+
+- test_save_config_no_params_shows_info (tests.test_openfast_gui.TestSaveLoadConfig.test_save_config_no_params_shows_info): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1259, in test_save_config_no_params_shows_info
+    self.app.save_config()
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\..\openfast_gui.py", line 1647, in save_config
+    with open(filename, "w") as f_out: json.dump(config, f_out, indent=4)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type MagicMock is not JSON serializable
+
+
+FAILURES:
+- test_initial_base_fst_path_is_empty (tests.test_openfast_gui.TestAppInitialState.test_initial_base_fst_path_is_empty): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 78, in test_initial_base_fst_path_is_empty
+    self.assertEqual(self.app.base_fst_path.get(), "")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != ''
+
+- test_initial_distribution_var_is_grid_search (tests.test_openfast_gui.TestAppInitialState.test_initial_distribution_var_is_grid_search): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 106, in test_initial_distribution_var_is_grid_search
+    self.assertEqual(self.app.distribution_var.get(), "grid_search")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != 'grid_search'
+
+- test_initial_num_cases_is_10 (tests.test_openfast_gui.TestAppInitialState.test_initial_num_cases_is_10): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 86, in test_initial_num_cases_is_10
+    self.assertEqual(self.app.num_cases.get(), 10)
+AssertionError: <MagicMock name='mock.IntVar().get()' id='1776877321200'> != 10
+
+- test_initial_output_dir_contains_test_cases (tests.test_openfast_gui.TestAppInitialState.test_initial_output_dir_contains_test_cases): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 82, in test_initial_output_dir_contains_test_cases
+    self.assertIn("test_cases", self.app.output_dir.get())
+AssertionError: 'test_cases' not found in <MagicMock name='mock.StringVar().get()' id='1776871553312'>
+
+- test_initial_post_processing_flags (tests.test_openfast_gui.TestAppInitialState.test_initial_post_processing_flags): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 113, in test_initial_post_processing_flags
+    self.assertFalse(self.app.run_frequency_analysis.get())
+AssertionError: <MagicMock name='mock.BooleanVar().get()' id='1776875100192'> is not false
+
+- test_missing_required_columns_shows_error (tests.test_openfast_gui.TestBrowseGeometryCSV.test_missing_required_columns_shows_error): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1170, in test_missing_required_columns_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+- test_discovery_status_updated_after_discovery (tests.test_openfast_gui.TestDiscoverParameters.test_discovery_status_updated_after_discovery): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 615, in test_discovery_status_updated_after_discovery
+    self.assertIn("Discovered", status_text)
+AssertionError: 'Discovered' not found in <MagicMock name='mock.ttk.Label().cget()' id='1776904543824'>
+
+- test_missing_fst_path_shows_error (tests.test_openfast_gui.TestDiscoverParameters.test_missing_fst_path_shows_error): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 590, in test_missing_fst_path_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+- test_on_distribution_change_grid_disables_num_cases (tests.test_openfast_gui.TestEdgeCasesAndRapidEvents.test_on_distribution_change_grid_disables_num_cases): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1099, in test_on_distribution_change_grid_disables_num_cases
+    self.app.num_cases_spinbox.config.assert_called_with(state="disabled")
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 949, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: config(state='disabled')
+  Actual: config(state='normal')
+
+- test_missing_fst_path_shows_error (tests.test_openfast_gui.TestGenerateTestCases.test_missing_fst_path_shows_error): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 640, in test_missing_fst_path_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+- test_missing_parameters_and_geometry_shows_error (tests.test_openfast_gui.TestGenerateTestCases.test_missing_parameters_and_geometry_shows_error): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 652, in test_missing_parameters_and_geometry_shows_error
+    mock_error.assert_called()
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 918, in assert_called
+    raise AssertionError(msg)
+AssertionError: Expected 'showerror' to have been called.
+
+- test_frequency_analysis_skipped_when_flag_false (tests.test_openfast_gui.TestPostProcessingSteps.test_frequency_analysis_skipped_when_flag_false): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1042, in test_frequency_analysis_skipped_when_flag_false
+    self.assertFalse(result)
+AssertionError: True is not false
+
+- test_multiple_out_files_uses_first (tests.test_openfast_gui.TestPostProcessingSteps.test_multiple_out_files_uses_first): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 993, in test_multiple_out_files_uses_first
+    self.assertFalse(result)
+AssertionError: True is not false
+
+- test_load_config_restores_base_fst_path (tests.test_openfast_gui.TestSaveLoadConfig.test_load_config_restores_base_fst_path): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1232, in test_load_config_restores_base_fst_path
+    self.assertEqual(self.app.base_fst_path.get(), "/test/Test.fst")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != '/test/Test.fst'
+
+- test_load_config_restores_distribution (tests.test_openfast_gui.TestSaveLoadConfig.test_load_config_restores_distribution): Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\BKHCM\HK251\DATN\OpenFAST_GUI_Toolbox\Refactored_V2\tests\test_openfast_gui.py", line 1251, in test_load_config_restores_distribution
+    self.assertEqual(self.app.distribution_var.get(), "latin_hypercube")
+AssertionError: <MagicMock name='mock.StringVar().get()' id='1776871553312'> != 'latin_hypercube'
+

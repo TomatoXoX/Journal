@@ -1,0 +1,1133 @@
+\RequirePackage{fix-cm}
+\documentclass{svjour3}       
+
+\smartqed  
+
+% Core packages
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsfonts, bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% Listings for code
+\usepackage{listings}
+\usepackage{xcolor}
+
+% PGFPlots and TikZ
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepackage{tikz}
+\usetikzlibrary{
+	positioning,
+	arrows.meta,
+	shapes.geometric,
+	shadows,
+	fit,
+	calc,
+	backgrounds,
+	decorations.pathreplacing
+}
+
+% Float and caption control
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Units and adjustbox
+\usepackage{siunitx}
+\usepackage{adjustbox}
+
+% Hyperref (load last)
+\usepackage[hidelinks]{hyperref}
+
+% Hyperref setup
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue!70!black,
+	urlcolor=blue!70!black,
+	citecolor=blue!70!black,
+	pdftitle={An Integrated Simulation and Machine Learning Framework for Structural Analysis of Floating Offshore Wind Turbine Platforms},
+	pdfauthor={Trang Vinh Nghi, Nguyen Duc Minh, Vuong Thi Hong Nhi},
+	pdfsubject={Research Paper},
+	pdfkeywords={OpenFAST, Python, FEA, Ansys, ESL, FOWT, Machine Learning},
+}
+
+% Caption setup
+\captionsetup{justification=centering,font=small}
+
+% Array stretch
+\renewcommand{\arraystretch}{1.2}
+\usepackage{threeparttable}
+% PGFPlots configuration
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics}
+
+% TikZ flowchart styles
+\tikzset{
+	startstop/.style = {rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=red!20},
+	process/.style = {rectangle, minimum width=3cm, minimum height=1cm, text centered, text width=3.5cm, draw=black, fill=orange!20},
+	io/.style = {trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!20},
+	decision/.style = {diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!20, aspect=2},
+	arrow/.style = {thick,->,>=stealth},
+	data/.style = {cylinder, shape border rotate=90, aspect=0.25, minimum height=1.5cm, text centered, draw=black, fill=gray!20, text width=2.5cm},
+	connector/.style = {thick, dashed}
+}
+
+% Listings (code) style
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.95}
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{backcolour},
+	commentstyle=\color{codegreen}\itshape,
+	keywordstyle=\color{blue}\bfseries,
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,
+	breaklines=true,
+	captionpos=b,
+	keepspaces=true,
+	numbers=left,
+	numbersep=5pt,
+	showspaces=false,
+	showstringspaces=false,
+	showtabs=false,
+	tabsize=2,
+	language=Python,
+	morekeywords={*,np,pd,os,sys,re,Path}
+}
+\lstset{style=mystyle}
+
+% Journal name
+\journalname{}
+
+\begin{document}
+	
+	%================================================================================
+	% TITLE AND AUTHORS
+	%================================================================================
+	\title{Development of a Simulation and Machine Learning Framework for Structural Analysis of Floating Offshore Wind Turbine Platforms}
+	
+	\titlerunning{Integrated Framework for FOWT Structural Analysis}  % abbreviated title (for running head)
+	
+	\author{Vinh-Nghi Trang \and	
+		Thi-Hong-Nhi Vuong \and
+		Jeremy Nahon \and
+		Hoang-Thang Do \and
+		Duc-Minh Nguyen \and
+		Duc Tran
+	}
+	
+	\authorrunning{Trang et al.} 
+	
+	\institute{V.-N. Trang  \and T.-H.-N. Vuong \and D.-M. Nguyen \and D. Tran \at
+		Ho Chi Minh City University of Technology (HCMUT), VNU-HCM, Vietnam
+		268 Ly Thuong Kiet, Dien Hong Ward, Ho Chi Minh City 700000, Vietnam \\
+		Vietnam National University Ho Chi Minh City, Linh Xuan Ward, Ho Chi Minh City 700000,
+		Vietnam\\
+		\email{vthnhi@hcmut.edu.vn} \quad (Corresponding author)
+		\and
+		J. Nahon \and T.-H. Do \at
+		Akselos SA, Nyon, Switzerland
+	}
+	
+	\date{Received: date / Accepted: date}
+	% The correct dates will be entered by the editor
+	
+	\maketitle
+	
+	\thispagestyle{empty}
+	
+	%================================================================================
+	% ABSTRACT
+	%================================================================================
+	\begin{abstract}
+		\noindent This paper presents a computational framework coupling OpenFAST aero-hydro-elastic simulation with Ansys finite element analysis for structural assessment of Floating Offshore Wind Turbine platforms in large quantity with adjustable input range for platform geometry and environmental conditions. Verification against OC4 Phase II benchmarks demonstrates agreement with five independent institutions across free-decay tests and stochastic wave response. Mass property calculations exhibit average errors from 4.8$\%$ to 10.1$\%$ relative to Ansys Mechanical across $\pm 30\%$ geometric variations. Mesh convergence is achieved at 25,000 elements with 0.4$\%$ relative error. Structural stress predictions for design load cases DLC 1.6 and 6.1 differ by less than 1.2$\%$ from independent finite element results. The automated pipeline processes 1,500 parametric configurations under typhoon conditions ($H_s = 15$ m, $T_p = 15$ s, $V_{wind} = 55$ m/s), yielding 1,203 validated cases with documented failure modes. A Conditional Autoencoder trained on this dataset achieves 2.2\% mean relative error for forward prediction and 2.6$\%$ for inverse mapping, with computational cost reduction of five orders of magnitude relative to direct simulation.
+		
+		\vspace{0.5em}
+		\noindent\textbf{Keywords:} Simulation Tool; Floating Offshore Wind Turbine (FOWT); OpenFAST; Finite Element Analysis (FEA);  Machine Learning; Benchmark Verification
+	\end{abstract}
+	
+	
+	%================================================================================
+	% MAIN CONTENT
+	%================================================================================
+ 	\newpage
+	\section{Introduction}
+	
+	Amid rising global electricity demand and an expanding emphasis on renewable energy, offshore wind turbine deployment is increasingly emerging as an economically viable source of electricity \cite{Barooni2023}. However, its large-scale adoption introduces significant engineering challenges, including the need to design structures that are both cost-effective and sufficiently stable to withstand the extreme environmental and oceanographic conditions characteristic of offshore sites. Thus there have been many literature and research into this specific issue, one of the popular design being the OC4-DeepCwind semisubmersible which represents a widely studied platform configuration supporting the NREL 5MW turbine \cite{Robertson2014}. Wave-current interaction effects on this platform configuration have also been studied extensively in the literature \cite{Mazarakos2024}. Structural design of such platforms requires evaluating stress and deformation responses under coupled aerodynamic, hydrodynamic, and structural loading across many environmental conditions and geometric configurations. 
+	
+	However, simulations and analysis of such structure in the coupled environment can become computationally expensive even for preliminary design evaluations. Traditional force analysis approaches require time-domain simulations spanning hours for each design evaluation in order to acquire the steady state response of the design being studied, tools such as OpenFAST provides efficient aero-hydro-servo-elastic coupling for this purpose \cite{OpenFAST}, building on foundational work in offshore floating wind turbine dynamics modeling \cite{Jonkman2009}, but cannot resolve internal joint stresses with the fidelity required for structural study. Conversely, high-fidelity finite element analysis (FEA) in tools like Ansys can quantify local stresses but becomes computationally prohibitive when coupled with aero-hydro-servo-elastic simulation for parametric studies.
+	
+	Looking at the big picture, we can say that with some reasonable approximations, the design's joint stresses is a function of the:
+	\begin{enumerate}
+		\item Structure design and Mass distributions 
+		\item Material used 
+		\item Environmental conditions (wind, wave, current, etc..)
+	\end{enumerate}
+	
+	Accordingly, machine learning algorithms can be used to predict internal structural stresses from the specified inputs, provided a sufficiently large dataset is available for training. Predictive accuracy is expected to depend strongly on the quality and representativeness of the training data. Because dataset generation is computationally intensive, it is necessary to identify an appropriate trade-off between computational cost and model fidelity.
+	
+	Recent studies have demonstrated the feasibility of Equivalent Static Load (ESL) methods for offshore wind support structures , in which critical time instants from dynamic simulations are mapped to quasi-static boundary conditions for detailed stress analysis. This method has been shown to be applicable to generating large dataset while retaining reasonable results accuracy in the study from \cite{StaticEquivMonopile}.
+	
+	The current study aims to:
+	\begin{enumerate}
+		\item Develop an automated simulation pipeline that couples OpenFAST dynamic simulations with ANSYS finite-element analysis (FEA) to obtain detailed structural stress responses under prescribed loading conditions, using justified modeling assumptions to improve computational efficiency.
+		\item Verify and validate the automated pipeline against OC4 Phase II benchmark results across multiple Design Load Cases, and further compare joint stresses results for the OC4 structure with independent reference results obtained using methods distinct from those adopted in this study.
+		\item Generation of a mid-fidelity dataset comprising 1{,}203 platform configurations under typhoon-class loading (\(H_s=15\) m, \(T_p=15\) s, \(V_{\text{wind}}=55\) m/s), including documented failure modes and data-quality metrics.
+		\item Train and validate a conditional autoencoder surrogate model for stress prediction.
+		\item Document the end-to-end workflow for constructing the automation pipeline to enable parametric studies of offshore wind turbine support structures.
+	\end{enumerate}
+	
+	%================================================================================
+	\section{Methods and Framework}
+	
+	\subsection{Platform Configuration and Modeling Approach}
+	
+	The OC4-DeepCwind semisubmersible is a standardized design structure developed by the National Renewable Energy Laboratory (USA) which consists of a central main column supporting the turbine tower and three offset columns arranged in an equilateral triangle (spacing 28.87 m), connected by pontoons and cross-braces \cite{Robertson2014}. The platform operates at 200 m water depth with a draft of 20 m. Baseline dimensions include: main column diameter 6.5 m, offset upper columns 12 m, base columns 24 m. The platform achieves stability through waterplane area and ballast distribution (total mass $1.347 \times 10^7$ kg), with station-keeping provided by three catenary mooring lines. Figure \ref{fig:OC4_Drawing_With_Annotation} shows the technical specifications of the floating platform's structure. 
+	
+	\begin{figure}[htbp]
+		\centering
+		% Row 1
+		\begin{subfigure}[b]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{OC4_TOP_VIEW.png}
+			\caption{Top view}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{OC4_SIDE_VIEW.png}
+			\caption{Side view}
+		\end{subfigure}
+		\caption{Technical drawing of the OC4 semisubmersible platform showing (a) top view and (b) side view with joint interface annotations. Key: MC = Main Column, UC = Upper Column, BC = Base Column, YL = Y-pontoon Lower connection. Adapted from Robertson et al. \cite{Robertson2014}.}
+		\label{fig:OC4_Drawing_With_Annotation}
+	\end{figure}
+	
+	This structure is parameterized using 21 design variables encompassing both external parameters (column radii, heights, offset distances) and internal parameters (wall thicknesses, stiffener dimensions), enabling complete structural reconstruction in CAD software. This parameterization serves as the dataset representation and facilitates automated meshing in ANSYS. Table \ref{tab:parameters} presents the structural parameters employed in this study along with baseline values from NREL documentation.
+	
+	\begin{table}[ht]
+		\centering
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{lrl@{\hskip 0.5cm}lrl} 
+				\toprule
+				\textbf{Parameter Name} & \textbf{Baseline} & \textbf{Unit} & \textbf{Parameter Name} & \textbf{Baseline} & \textbf{Unit} \\
+				\midrule
+				
+				\multicolumn{3}{l}{\textit{Column Geometry}} & \multicolumn{3}{l}{\textit{Structural Details}} \\ 
+				\addlinespace[0.5ex] 
+				
+				MC\_radius & 3.25 & [m] & BC\_radius & 12 & [m] \\
+				MC\_height\_above\_SWL & 12 & [m] & BC\_height & 6 & [m] \\
+				MC\_height\_below\_SWL & 18 & [m] & BC\_thickness & 0.06 & [m] \\
+				MC\_thickness & 0.06 & [m] & Stiffener\_thickness & 0.16 & [m] \\
+				UC\_radius & 6 & [m] & profile & 1 & [--] \\
+				UC\_height\_above\_SWL & 10 & [m] & circular\_tube\_thickness & 0.0175 & [m] \\
+				UC\_height\_below\_SWL & 20 & [m] & circle\_diameter & 1.625 & [m] \\
+				UC\_thickness & 0.06 & [m] & square\_edge & 0 & [m] \\
+				distance & 28.87 & [m] & base\_width & 0 & [m] \\
+				& & & depth & 0 & [m] \\
+				& & & flange\_thickness & 0 & [m] \\
+				& & & web\_thickness & 0 & [m] \\
+				
+				\bottomrule
+			\end{tabular}%
+		}
+		\caption{Design parameters for the OC4 FOWT platform modeling. Units: [m] = meters, [--] = dimensionless.}
+		\label{tab:parameters}
+	\end{table}
+	
+	\subsection{Environmental Loading Characterization}
+	
+	A single typhoon condition is applied across all simulation cases to generate a consistent dataset for comparative analysis. Design conditions are based on extreme typhoon events representative of the South China Sea (Typhoon Ragasa class): a sustained 10-minute mean wind speed of $V_{10\text{min}} = 55$ m/s at the hub height (90 m), a significant wave height of $H_s = 15$ m, and a peak spectral period of $T_p = 15$ s. The JONSWAP spectrum with peak enhancement factor $\gamma = 3.3$ is employed following DNV-RP-C205 guidelines, as the dimensionless parameter $T_p/\sqrt{H_s} = 3.87$ falls within the recommended validity range of [3.6, 5.0] \cite{DNVRPC205}. Turbulent wind fields are generated using TurbSim with the Kaimal spectrum and a power-law shear exponent of $\alpha = 0.14$. These values are consistent with regional climatological records derived from ERA5 global reanalysis data \cite{Hersbach2020ERA5}.
+	
+	Each simulation is executed for 1,000 s, with the initial 333 s (one-third of the total duration) discarded to eliminate transient startup effects. Time-series outputs are recorded at 0.05 s intervals and subsequently post-processed to identify critical loading instants and extract six-degree-of-freedom (6-DOF) loads at the tower-base interface, which are then applied as remote force boundary conditions in the ANSYS structural analysis.
+	
+	\subsection{Simulation Tools and Workflow Integration}
+	
+	OpenFAST (v4.10) provides mid-fidelity aero-hydro-servo-elastic simulation through modular coupling: AeroDyn (blade element momentum aerodynamics), InflowWind/TurbSim (turbulent wind fields), SeaState (wave kinematics), HydroDyn (hydrodynamic loading via Morison's equation and potential flow), MoorDyn (catenary mooring dynamics), and ElastoDyn (structural dynamics with beam elements) \cite{OpenFAST}. While computationally efficient, this representation cannot resolve local joint stresses.
+	
+	ANSYS Mechanical provides high-fidelity finite element analysis using shell elements (SHELL181) to capture stress concentrations, local buckling, and shear lag effects at tubular intersections. The geometry generation utilizes SpaceClaim scripting for parametric control synchronized with OpenFAST's force inputs. In the current study, all the force loading interface is assigned a named selection object in ANSYS during the model generation process. This is to keep the force application consistent. Further more, all the interface between the truss brace and the column structure of the platform is also given a named selection, this will be the output data after the analysis from ANSYS is completed. 
+	
+	A custom Python graphical user interface (GUI) was developed to streamline the simulation setup and execution process for the OC4 platform, utilizing the parameters specified in Table \ref{tab:parameters}. Upon completion of the OpenFAST simulation batch, the script automatically post-processes the output data into a structured format suitable for subsequent ANSYS analysis. The processed data comprises geometric parameters and the resultant forces and moments at the following locations: (i) the tower-platform interface, (ii) the three mooring attachment points on the base column, and (iii) the platform center of gravity, including both linear and rotational acceleration and velocity components. More details regarding the workflow, verification and validation is discussed in Section \ref{architecture}
+	
+	\subsection{Force Mapping Strategy} 
+	
+	Additional processing is required to convert the force output from OpenFAST into boundary conditions suitable for ANSYS structural analysis. To satisfy static equilibrium conditions, inertial forces acting on the platform center of gravity are calculated and incorporated using the Equivalent Static Load (ESL) method. This dynamic-to-static transformation follows d'Alembert's principle. The present analysis focuses on the critical time instant $t^*$ at which the tower-base moment reaches its maximum value for each simulation case, thereby reducing computational memory requirements. However, the framework is designed to accommodate time-step-by-time-step conversion of the entire OpenFAST simulation history if required.
+	
+	\begin{equation}
+		\mathbf{F}_{\text{static}} = \mathbf{F}_{\text{external}}(t^*) + \mathbf{F}_{\text{inertial}}(t^*) = \mathbf{F}_{\text{external}}(t^*) - m\mathbf{a}(t^*) - \mathbf{I}\boldsymbol{\alpha}(t^*)
+		\label{eq:esl}
+	\end{equation}
+	
+	where $\mathbf{F}_{\text{external}}$ represents the external loads including tower-base forces and moments and mooring line tensions, while the inertial terms are derived from platform accelerations extracted from the OpenFAST output. This quasi-static approximation neglects transient load history effects but accurately captures the peak stress states that govern ultimate limit state design criteria \cite{StaticEquivMonopile}.
+	
+	\subsection{Automation Framework Architecture}
+	\label{architecture}
+	An integrated automation framework has been developed to orchestrate a two-stage computational pipeline combining OpenFAST dynamic simulations with ANSYS static structural analysis, as illustrated in Figure \ref{fig:workflow_integrated}. The Python-based workflow processes user-defined inputs from a database containing the 21 geometric parameters detailed in Table \ref{tab:parameters} and the typhoon environmental conditions specified in Section 2.2.
+	
+	\textbf{Stage 1: OpenFAST Dynamic Analysis Pipeline.} 
+	The input preprocessor employs Latin Hypercube Sampling (LHS) to generate parametric variations of platform geometry, which are subsequently formatted into OpenFAST-compatible input file structures through recursive parsing and modification of nested configuration files. Automated geometry property calculations (mass, inertia, mooring fairlead positions) are performed via constructive solid geometry algorithms to ensure hydrostatic equilibrium and dynamic consistency. The simulation scheduling program coordinates multi-threaded batch execution of OpenFAST (v4.10) simulations, coupling AeroDyn, HydroDyn, MoorDyn, and ElastoDyn modules to compute aero-hydro-servo-elastic responses under the specified wind/wave/current conditions.
+	
+	Post-processing routines extract time-series data at 0.05 s intervals, identifying the critical time instant $t^*$ at which tower-base overturning moment reaches its maximum value. At this instant, the framework extracts: (i) six-degree-of-freedom forces and moments at the tower-platform interface, (ii) mooring line tensions at the three base column attachment points, and (iii) platform center-of-gravity accelerations (linear and rotational components). These dynamic loads are transformed into equivalent static boundary conditions using Equation \ref{eq:esl}, incorporating inertial effects through d'Alembert's principle to satisfy static equilibrium requirements.
+	
+	\textbf{Stage 2: ANSYS Structural Analysis Pipeline.}
+	In parallel with OpenFAST force extraction, SpaceClaim geometry generation constructs parametric CAD models using the geometric parameters from the input database. Named selection objects are assigned during model generation to ensure consistent force application at: (i) the tower-base interface, (ii) mooring attachment points, and (iii) the platform center of gravity. Additional named selections are created at all truss-column intersection joints to facilitate extraction of stress, strain, and deformation data at these critical structural locations.
+	
+	The meshing module discretizes the geometry using SHELL181 elements, capturing wall thickness variations and stiffener configurations specified in Table \ref{tab:parameters}. ANSYS Mechanical executes static structural analyses with the processed OpenFAST loads applied as remote force boundary conditions at the pre-defined named selections. Post-analysis routines extract structural response data (von Mises stress, principal strains, total deformation) at the predetermined joint locations, utilizing the named selection framework for consistent data retrieval across parametric variations.
+	
+	\textbf{Dataset Compilation and Quality Control.}
+	The compilation stage aggregates geometric parameters, applied loads (external forces and inertial components), and structural responses into a structured CSV format. Thread-safe logging tracks simulation progress across all parametric cases, while error handling routines identify convergence failures or mesh quality issues. This architecture enables processing of large parametric studies on standard computational hardware, with checkpointing functionality permitting workflow resumption following interruptions.
+	
+	Figure \ref{fig:workflow_integrated} illustrates the complete automated pipeline for the dataset generation workflow, demonstrating the data flow from initial parameter sampling through dual-stage simulation to final dataset generation, with integration between hydrodynamic load prediction and structural response analysis.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{minipage}{1\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Flowchart.png}
+		\end{minipage}
+		\caption{Integrated automation framework for FOWT structural dataset generation, showing the parallel OpenFAST dynamic analysis and ANSYS static structural pipelines terminating at the dataset compilation stage.}
+		\label{fig:workflow_integrated}
+	\end{figure}
+	%================================================================================
+	\subsection{Machine Learning Surrogate Architecture}
+	
+	\subsubsection{Conditional Autoencoder Model}
+	
+	A Conditional Autoencoder (CAE) was implemented using the AIXD (AI-eXtended Design) library \cite{AIXD} to establish bidirectional mappings between design parameter space and structural performance space. The CAE architecture comprises two primary modules: an encoder network that compresses high-dimensional design inputs into a compact latent representation, and a decoder network that reconstructs design parameters from the concatenation of performance attributes and latent variables.
+	
+	The design parameter vector $\mathbf{x}$ encompasses geometric variables derived from the OC4 semi-submersible platform, including column dimensions, wall thicknesses, member spacing, and connecting element properties. Categorical variables representing material selection and cross-section geometry are incorporated alongside continuous parameters. The performance attribute vector $\mathbf{y}$ comprises structural responses extracted from finite element analysis, including total mass and stress-deformation quantities at critical connection interfaces.
+	
+	The latent space $\mathbf{z}$ captures degrees of freedom not directly observable through design-performance relationships, including configurations where different designs yield similar performance outcomes. During training, the latent space is regularized to approximate a standard normal distribution, enabling structured sampling for generative applications.
+	
+	The CAE enables two operational modes. In forward operation, the encoder maps design parameters to performance predictions, enabling rapid structural response estimation without finite element computation. In inverse operation, the decoder generates design parameters from specified performance targets combined with sampled latent variables, producing multiple candidate designs satisfying given constraints.
+	
+	Training employs Adam optimization with composite loss functions combining mean squared error for continuous attributes and categorical cross-entropy for discrete variables. Early stopping based on validation loss prevents overfitting, and model checkpointing preserves the configuration achieving minimum validation loss. Specific architectural parameters and training configurations are detailed in subsequent sections where model performance is evaluated.
+	
+	
+	%================================================================================
+	\section{Workflow Verification and Validation}
+	
+	The integrated simulation framework couples multiple computational tools operating at different fidelity levels, each introducing potential sources of error that may propagate through the analysis chain. Systematic verification is therefore essential to establish confidence in the final structural predictions. The verification strategy addresses four distinct aspects of the workflow: (1) geometric property calculations that determine mass and inertia inputs for both dynamic simulation and static equilibrium, (2) hydrodynamic modeling accuracy that governs load prediction fidelity, (3) finite element discretization that affects stress resolution, and (4) the complete force-transfer methodology that couples dynamic and static analyses. Each verification component targets specific error sources and establishes quantitative bounds on modeling uncertainty. The following subsections present verification results organized according to this hierarchy, progressing from fundamental geometric calculations through dynamic response validation to final structural stress comparison.
+	
+	\subsection{Verification of Geometric Property Calculations}
+	
+	Accurate representation of platform mass properties is fundamental to both the dynamic simulation in OpenFAST and the static structural analysis in ANSYS. In OpenFAST, the platform mass, center of mass location, and inertia tensor directly govern the equations of motion and determine natural frequencies, while in ANSYS, these properties affect the distribution of inertial loads applied through the Equivalent Static Load methodology. Discrepancies between the two representations would introduce systematic errors in load transfer that cannot be corrected through other means. The automated geometry property calculator developed for this framework must therefore produce consistent results across the range of geometric variations encountered in parametric studies.
+	
+	Validation was conducted against ANSYS Mechanical across platform configurations scaled uniformly from $-30\%$ to $+30\%$ of baseline dimensions. Steel density was calibrated to 6326.9 kg/m$^3$ in ANSYS to match the OC4 reference total mass ($1.407 \times 10^7$ kg) and center of mass location (13.46 m below platform reference point) for the baseline case \cite{Robertson2014}. This calibration accounts for structural details (internal stiffeners, weld material, equipment) not explicitly modeled in the simplified geometric representation.
+	
+	Results indicate average absolute errors ranging from 4.8\% (total mass) to 10.08\% ($I_{zz}$), with maximum errors reaching 19.58\% for $I_{xx}$ and $I_{yy}$ at the extremes of the $\pm 30\%$ scaling range (Table \ref{tab:geom_verify_condensed}). Figures \ref{fig:mass_inertia_verification_mass} and \ref{fig:mass_inertia_verification_inertia} present the correlation between calculated and reference values across the scaling range. The error trends exhibit consistent behavior across the variation range, indicating systematic rather than random discrepancies attributable to the simplified constructive solid geometry approach employed in the calculator.
+	
+	The present study implements this computational method to reduce complexity in the automation framework. The algorithm was calibrated to minimize errors across the variation range rather than at the baseline point, which accounts for the observed offset in Figures \ref{fig:mass_inertia_verification_mass} and \ref{fig:mass_inertia_verification_inertia} at zero scaling. While the current approximation method introduces systematic errors, the level of agreement achieved is sufficient to capture global dynamic behavior in OpenFAST and maintain static equilibrium in ANSYS with consistent representation across both platforms. The modular architecture of the framework permits future refinement of mass property calculation algorithms for alternative geometric configurations or higher-fidelity requirements.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Geometric property calculation error compared to ANSYS Mechanical reference values across $\pm 30\%$ scaling range.}
+		\label{tab:geom_verify_condensed}
+		\small
+		\begin{tabular}{@{}lccc@{}}
+			\toprule
+			\textbf{Parameter} & \textbf{Avg. Error [\%]} & \textbf{Max Error [\%]} & \textbf{Status} \\ 
+			\midrule
+			Total Mass & 4.8 & 7.79 & Acceptable \\
+			Center of Mass (Vertical) & 7.28 & 9.17 & Acceptable \\
+			$I_{xx}$ & 6.65 & 19.58 & Caution$^{\dagger}$ \\
+			$I_{yy}$ & 6.65 & 19.58 & Caution$^{\dagger}$ \\
+			$I_{zz}$ & 10.08 & 16.99 & Caution$^{\dagger}$ \\
+			\bottomrule
+		\end{tabular}
+		\begin{tablenotes}
+			\small
+			\item[$\dagger$] Maximum errors exceed 15\%; acceptable for preliminary design but should be refined for final analysis.
+		\end{tablenotes}
+	\end{table}
+	The elevated maximum errors in rotational inertia ($I_{xx}$, $I_{yy}$: 19.58\%) occur at the boundary of the validation range ($\pm 30\%$ scaling) and reflect the simplified constructive solid geometry approach. While these errors are substantial, they remain acceptable for preliminary design applications for three reasons: (1) average errors across the validation range remain below 10\%, indicating systematic rather than random bias; (2) the errors are consistent and therefore correctable through calibration factors if higher accuracy is required; (3) subsequent structural stress validation (Section 3.5) demonstrates that these inertia approximations do not prevent accurate stress prediction at the joint level (errors $<1.2\%$). For applications requiring higher accuracy in dynamic response prediction, the modular framework architecture permits substitution of higher-fidelity mass property calculation methods.
+% --- FIGURE 1 of 2: Mass and Center of Mass ---
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}[b]{\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{Total_Mass_kg.png}
+		\caption{Total mass}
+	\end{subfigure}
+	
+	\vspace{0.4cm}
+	
+	\begin{subfigure}[b]{\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{System_VCG_m.png}
+		\caption{Center of mass (VCG)}
+	\end{subfigure}
+	
+	\caption{Verification of geometric property calculator against ANSYS Mechanical across $\pm 30\%$ scaling range: translational mass properties. Dashed lines indicate ANSYS reference values; solid lines indicate calculator predictions.}
+	\label{fig:mass_inertia_verification_mass}
+\end{figure}
+
+% --- FIGURE 2 of 2: Moments of Inertia ---
+\begin{figure}[htbp]
+	\centering
+	% ── Row 1: Ixx and Iyy side by side ──────────────────────────────────
+	\begin{subfigure}[b]{0.8\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{Ixx_kgm2.png}
+		\caption{Moment of inertia $I_{xx}$}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.8\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{Iyy_kgm2.png}
+		\caption{Moment of inertia $I_{yy}$}
+	\end{subfigure}
+	
+	% ── Row 2: Izz centred ───────────────────────────────────────────────
+	\begin{subfigure}[b]{0.8\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{Izz_kgm2.png}
+		\caption{Moment of inertia $I_{zz}$}
+	\end{subfigure}
+	
+	\caption{Verification of geometric property calculator against ANSYS
+		Mechanical across $\pm 30\%$ scaling range: rotational inertia
+		properties. Dashed lines indicate ANSYS reference values; solid
+		lines indicate calculator predictions.}
+	\label{fig:mass_inertia_verification_inertia}
+\end{figure}
+	
+	\subsection{Dynamic Response Verification}
+	
+	Verification of the OpenFAST hydrodynamic model is essential because errors in load prediction propagate directly into the structural analysis through the Equivalent Static Load methodology. The hydrodynamic forces computed by OpenFAST constitute the primary external loading applied to the finite element model; consequently, inaccuracies in wave-structure interaction modeling would produce proportional errors in predicted stresses regardless of finite element mesh quality or solver accuracy. The verification approach follows the standardized Design Load Cases established in the OC4 Phase II campaign, which provide benchmark data from multiple independent institutions employing different modeling approaches \cite{Robertson2014}.
+	
+	\subsubsection{Free Decay Tests (DLC 1.3)}
+	
+	Free-decay tests isolate the fundamental dynamic properties of the floating system by subjecting 
+	the platform to prescribed initial displacements in the absence of external excitation. These 
+	tests verify the natural frequencies and damping characteristics that govern the platform's 
+	response to environmental loading. The natural frequencies depend on the hydrostatic restoring 
+	coefficients, added mass matrices, and mooring stiffness, while damping characteristics reflect 
+	viscous drag formulations and radiation damping. Accurate representation of these properties is 
+	prerequisite for correct prediction of resonant response under wave excitation.
+	
+	Reference data from five institutions (4Subsea, CeSOS, SWE, UOU) participating in the OC4 Phase 
+	II campaign provide the verification baseline. These institutions employed different simulation 
+	tools and modeling approaches, establishing an envelope of acceptable solutions rather than a 
+	single reference value. Agreement within this envelope indicates that the current implementation 
+	captures the essential physics governing platform dynamics.
+	
+	For \textbf{surge decay (DLC 1.3a)}, the platform was released from an initial displacement of 
+	22 m in still water with air density set to zero. The time-series response exhibits a natural 
+	period of approximately 125 s with logarithmic decrement characteristics that fall within the 
+	reference envelope (Figure \ref{fig:dlc13_verification_trans}a). The surge natural frequency is 
+	governed primarily by mooring line stiffness and platform mass, while damping arises from viscous 
+	drag on submerged members. Agreement in both frequency content and damping rate indicates 
+	accurate representation of these parameters.
+	
+	In \textbf{heave decay (DLC 1.3b)}, the platform was released from an initial vertical 
+	displacement of 6 m. The response demonstrates near-identical overlay with reference solutions, 
+	confirming correct implementation of hydrostatic stiffness (waterplane area) and heave added 
+	mass formulations (Figure \ref{fig:dlc13_verification_trans}b). The heave natural period of 
+	approximately 17.5 s is accurately captured, validating the potential-flow hydrodynamic 
+	coefficients extracted from the WAMIT database.
+	
+	For \textbf{pitch decay (DLC 1.3c)}, an initial pitch angle of 8° was applied. The resulting 
+	oscillatory response aligns centrally within the benchmark solution envelope, with variations 
+	between codes attributed to differences in linearization approaches for restoring moments at 
+	finite angles (Figure \ref{fig:dlc13_verification_rot}a). The pitch natural period depends on 
+	the rotational inertia tensor, hydrostatic restoring moment, and pitch added inertia. Agreement 
+	validates the inertia calculations described in Section 3.1 and confirms correct implementation 
+	of rotational hydrodynamic coefficients.
+	
+	The \textbf{yaw decay test (DLC 1.3d)} was initiated with an 8° yaw displacement. Strong 
+	correlation in both oscillation frequency and amplitude decay is observed (Figure 
+	\ref{fig:dlc13_verification_rot}b). Yaw dynamics are governed by the mooring system's 
+	contribution to rotational stiffness and the platform's yaw moment of inertia. The agreement 
+	confirms accurate representation of mooring line geometry and fairlead positions, which are 
+	recalculated by the automation framework for each geometric variation.
+	
+		\begin{figure}[htbp]
+		\centering
+		\begin{subfigure}[b]{\textwidth}
+			\includegraphics[width=\textwidth]{PtfmSurge_comparison_DLC_1-3a.png}
+			\caption{Surge decay (DLC 1.3a)}
+		\end{subfigure}
+		
+		\vspace{0.4cm}
+		
+		\begin{subfigure}[b]{\textwidth}
+			\includegraphics[width=\textwidth]{PtfmHeave_comparison_DLC_1-3b.png}
+			\caption{Heave decay (DLC 1.3b)}
+		\end{subfigure}
+		
+		\caption{Free-decay test verification against OC4 Phase II benchmark institutions 
+			(translational DOFs). The current study (HCMUT, red line) demonstrates agreement in natural 
+			frequencies and damping characteristics across surge and heave, validating hydrodynamic 
+			modeling for the baseline configuration.}
+		\label{fig:dlc13_verification_trans}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{subfigure}[b]{\textwidth}
+			\includegraphics[width=\textwidth]{PtfmPitch_comparison_DLC_1-3c.png}
+			\caption{Pitch decay (DLC 1.3c)}
+		\end{subfigure}
+		
+		\vspace{0.4cm}
+		
+		\begin{subfigure}[b]{\textwidth}
+			\includegraphics[width=\textwidth]{PtfmYaw_comparison_DLC_1-3d.png}
+			\caption{Yaw decay (DLC 1.3d)}
+		\end{subfigure}
+		
+		\caption{Free-decay test verification against OC4 Phase II benchmark institutions 
+			(rotational DOFs). The current study (HCMUT, red line) demonstrates agreement in natural 
+			frequencies and damping characteristics across pitch and yaw, validating hydrodynamic 
+			modeling for the baseline configuration.}
+		\label{fig:dlc13_verification_rot}
+	\end{figure}
+	
+	\subsubsection{Stochastic Wave Response (DLC 2.2)}
+	
+	While free-decay tests verify system properties in the absence of excitation, operational conditions involve continuous wave loading that excites multiple frequency components simultaneously. DLC 2.2 subjects the platform to irregular waves characterized by significant wave height $H_s = 6$ m, peak spectral period $T_p = 10$ s, and JONSWAP peak enhancement factor $\gamma = 2.87$. The generator is locked and the rotor-nacelle assembly modeled as a rigid body, isolating the hydrodynamic response from aerodynamic effects. This configuration, termed the ``inverted pendulum'' model in the OC4 documentation, enables direct assessment of wave-structure interaction without confounding aerodynamic damping or control system dynamics.
+	
+	Power spectral density (PSD) analysis quantifies the energy distribution across frequencies, providing a comprehensive characterization of the stochastic response. Agreement in PSD magnitude and shape across the frequency range indicates that the model correctly transforms wave energy input into platform motion and structural loading.
+	
+	Figure \ref{fig:dlc22_psd} presents PSD comparisons for platform surge, pitch, and tower base moment. Three distinct frequency regimes are identifiable: (1) low-frequency drift motion ($<0.02$ Hz) arising from second-order difference-frequency wave forces, (2) wave-frequency response (0.05--0.15 Hz) corresponding to energy concentration in the JONSWAP input spectrum, and (3) higher-frequency content associated with tower-platform coupled dynamics and higher harmonics.
+	
+	The current study results demonstrate agreement with UOU\_FAST (which employs the same simulation framework) and fall within the benchmark solution envelope across the energy-dominant frequency range (0.01--0.2 Hz). This frequency band contains the majority of response variance and governs both fatigue damage accumulation and extreme load statistics. The consistency indicates accurate implementation of hydrodynamic force calculations, including Morison drag on slender members and potential-flow diffraction/radiation on large-volume components.
+	
+	Deviations are observed in the high-frequency regime ($>2$ Hz), where the current model exhibits a noise floor approximately seven orders of magnitude below primary response peaks. These differences are attributed to variations in numerical integration time steps and output filtering between solvers, representing negligible contribution to total energy content. The spectral agreement in energy-dominant bands validates the framework's capability to predict load statistics relevant to ultimate limit state and fatigue assessments.
+	
+	\begin{figure}[htbp]
+		\centering
+		
+		% First figure
+		\makebox[\textwidth][c]{%
+			\begin{subfigure}[b]{1\textwidth}
+				\includegraphics[width=\textwidth]{PSD_PtfmSurge_comparison_DLC_2-2.png}
+				\caption{Platform surge PSD}
+			\end{subfigure}
+		}
+		
+		\vspace{0.4cm} 
+		
+		% Second figure
+		\makebox[\textwidth][c]{%
+			\begin{subfigure}[b]{1\textwidth}
+				\includegraphics[width=\textwidth]{PSD_PtfmPitch_comparison_DLC_2-2.png}
+				\caption{Platform pitch PSD}
+			\end{subfigure}
+		}
+		
+		\vspace{0.4cm} 
+		
+		% Third figure
+		\makebox[\textwidth][c]{%
+			\begin{subfigure}[b]{1\textwidth}
+				\includegraphics[width=\textwidth]{PSD_TwrBsMyt_comparison_DLC_2-2.png}
+				\caption{Tower base pitching moment PSD}
+			\end{subfigure}
+		}
+		
+		\caption{Power spectral density verification for DLC 2.2 stochastic waves (\(H_s=6\) m, \(T_p=10\) s). The current study (red) reproduces energy distribution across drift (0--0.02 Hz), wave-frequency (0.05--0.15 Hz), and structural response regimes, confirming load prediction capability under irregular wave excitation.}
+		\label{fig:dlc22_psd}
+	\end{figure}
+	
+	
+	\subsection{Extreme Wave and Transfer Function Verification}
+	
+	\subsubsection{DLC 2.5: 50-Year Extreme Wave Response}
+	
+	Design verification for floating offshore wind turbines requires assessment under extreme environmental conditions that may be encountered during the operational lifetime. DLC 2.5 subjects the platform to a severe sea state characterized by $H_s = 15$ m and $T_p = 19.2$ s, representative of 50-year return period conditions. This load case is particularly relevant to the present study, as the dataset generation employs typhoon-class loading of comparable severity ($H_s = 15$ m, $T_p = 15$ s).
+	
+	Figure \ref{fig:dlc25_rao}a presents the tower base moment PSD comparison. The spectral energy distribution shifts toward lower frequencies compared to operational sea states, consistent with the longer peak spectral period. The dominant response energy concentrates in the frequency band 0.03--0.1 Hz, corresponding to the wave excitation regime and approaching the platform's pitch natural frequency.
+	
+	The current study demonstrates agreement with reference institutions in both magnitude and frequency distribution of spectral energy across the dominant response region. The total response variance, obtained through integration of the PSD, corresponds to the significant load amplitude governing Ultimate Limit State (ULS) design criteria. Agreement in this load case confirms that the OpenFAST model correctly predicts extreme loads under conditions directly comparable to those employed in the parametric dataset.
+	
+	\subsubsection{DLC 2.6: Transfer Function Characterization}
+	
+	DLC 2.6 employs white noise wave excitation across the frequency range 0.05--0.25 Hz to characterize the platform's frequency-dependent response characteristics. White noise input provides uniform energy across frequencies, enabling direct extraction of the system transfer function from the output PSD. This load case reveals resonance behavior that may not be apparent under narrow-band spectral excitation.
+	
+	Figure \ref{fig:dlc25_rao}b presents the tower base moment PSD, which exhibits distinct peaks corresponding to platform natural frequencies. The primary resonance at approximately 0.03 Hz corresponds to the pitch natural frequency identified in free-decay tests. Secondary peaks at higher frequencies correspond to coupled tower-platform modes.
+	
+	The spectral characteristics confirm accurate implementation of frequency-dependent hydrodynamic coefficients, including added mass and hydrostatic stiffness. Errors in these coefficients would manifest as shifts in resonance peak locations or discrepancies in response magnitudes. The observed agreement across the frequency spectrum validates the hydrodynamic matrix formulation and establishes confidence in frequency-domain response predictions.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{subfigure}[b]{1\textwidth}
+			\includegraphics[width=\textwidth]{TwrBsMyt_PSD_comparison_DLC_2-5.png}
+			\caption{Tower base moment PSD for 50-year extreme wave (DLC 2.5)}
+		\end{subfigure}
+		
+		\vspace{0.5cm}
+		
+		\begin{subfigure}[b]{1\textwidth}
+			\includegraphics[width=\textwidth]{TwrBsMyt_PSD_comparison_DLC_2-6.png}
+			\caption{Tower base moment PSD under white noise excitation (DLC 2.6)}
+		\end{subfigure}
+		
+		\caption{(a) Power spectral density of tower base moment for extreme wave conditions, demonstrating energy concentration at lower frequencies corresponding to $T_p=19.2$ s. (b) Transfer function characterization through white noise excitation reveals system resonances at natural frequencies (primary peak at approximately 0.03 Hz), validating frequency-dependent hydrodynamic coefficient implementation.}
+		\label{fig:dlc25_rao}
+	\end{figure}
+	
+	
+	\subsection{Finite Element Mesh Convergence}
+	
+	The finite element discretization in ANSYS introduces approximation errors that depend on element size relative to stress gradient length scales. Mesh convergence analysis establishes that results are independent of discretization by demonstrating asymptotic behavior with progressive refinement. This verification is conducted independently of the OpenFAST validation, as it addresses numerical error sources specific to the structural analysis component of the framework.
+	
+	Mesh independence was established through progressive refinement from 9,433 to 32,234 SHELL181 elements with adaptive sizing incorporating curvature capture and proximity refinement at geometric discontinuities. The convergence criterion is defined as relative difference in total deformation $\delta = |U_{i+1} - U_i| / U_{i+1} \times 100\% < 5\%$ between successive refinements.
+	
+	Figure \ref{fig:mesh_convergence_pub} presents deformation and relative difference as functions of element count. Deformation stabilizes beyond approximately 22,000 elements, with the final configuration (29,618 elements) achieving $\delta = 0.35\%$. Mesh quality metrics confirm suitability for structural analysis: average element quality 0.9891, standard deviation $2.79 \times 10^{-2}$, minimum quality 0.413 (exceeding the threshold of 0.3 typically required for accurate stress recovery).
+	
+	The converged element size of 0.6 m represents a balance between accuracy and computational efficiency for parametric studies involving over 1,000 configurations. This element size adequately resolves stress concentrations at tubular intersections while maintaining solution times compatible with batch processing.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}
+			\pgfplotsset{
+				scale only axis,
+				width=0.75\textwidth,
+				height=7.5cm,
+			}
+			
+			\begin{axis}[
+				axis y line*=left,
+				xlabel={Number of elements},
+				ylabel={Deformation [m]},
+				ylabel style={color=blue!70!black},
+				xmin=5000, xmax=36000,
+				ymin=1.5, ymax=3.0,
+				xtick={9433, 15947, 22290, 25336, 28897, 32234},
+				xticklabels={10k, 16k, 22k, 25k, 29k, 32k},
+				scaled x ticks=false,
+				xticklabel style={font=\small},
+				ytick={1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0},
+				yticklabel style={color=blue!70!black, font=\small},
+				tick label style={font=\small},
+				grid=major,
+				grid style={line width=0.2pt, draw=gray!40},
+				legend style={at={(0.02,1.15)}, anchor=north west, font=\small, draw=gray!50},
+				xlabel style={font=\small},
+				ylabel style={font=\small},
+				]
+				\addplot[
+				color=blue!70!black,
+				mark=*,
+				mark options={fill=blue!70!black, scale=1.3},
+				line width=1pt,
+				smooth,
+				] coordinates {
+					(9433, 1.75)
+					(15947, 2.35)
+					(22290, 2.72)
+					(25336, 2.85)
+					(28897, 2.88)
+					(29618, 2.87)
+					(32234, 2.868)
+				};
+				\addlegendentry{Deformation}
+			\end{axis}
+			
+			\begin{axis}[
+				axis y line*=right,
+				axis x line=none,
+				ylabel={Relative Difference [\%]},
+				ylabel style={color=red!70!black, font=\small},
+				xmin=5000, xmax=36000,
+				ymin=0, ymax=40,
+				ytick={0, 5, 10, 15, 20, 25, 30, 35, 40},
+				yticklabel style={color=red!70!black, font=\small},
+				tick label style={font=\small},
+				legend style={at={(0.50,1.15)}, anchor=north west, font=\small, draw=gray!50},
+				]
+				
+				\addplot[
+				color=gray!70,
+				dashed,
+				line width=1pt,
+				] coordinates {
+					(5000, 5)
+					(36000, 5)
+				};
+				\addlegendentry{5\% criterion}
+				
+				\addplot[
+				color=red!70!black,
+				mark=*,
+				mark options={fill=red!70!black, scale=1.3},
+				line width=1pt,
+				dashed,
+				] coordinates {
+					(15947, 25.53)
+					(22290, 13.60)
+					(25336, 4.56)
+					(28897, 1.04)
+					(29618, 0.35)
+					(32234, 0.07)
+				};
+				\addlegendentry{Relative Difference}
+				
+			\end{axis}
+			
+		\end{tikzpicture}
+		\caption{Mesh convergence analysis showing deformation stabilization (blue, left axis) and relative error reduction (red, right axis) with increasing element count. The 5\% convergence criterion is achieved at approximately 25,000 elements; final mesh configuration employs 29,618 elements with 0.35\% relative difference.}
+		\label{fig:mesh_convergence_pub}
+	\end{figure}
+	
+	
+	\subsection{Structural Stress Validation}
+	
+	The preceding verification activities establish confidence in individual components of the framework: geometric property calculations, hydrodynamic load prediction, and finite element discretization. However, the complete workflow involves coupling these components through the Equivalent Static Load methodology, which introduces additional approximations not addressed by component-level verification. End-to-end validation against independent structural analysis results is therefore required to confirm that the integrated framework produces accurate stress predictions.
+	
+	Validation compares stress predictions against the independent finite element study by Rappe et al. \cite{FEA_Verification}, which employed a different modeling approach (time-domain dynamic FEA) to analyze the OC4 platform under comparable loading conditions. Two governing load cases were selected: DLC 1.6 (power production under severe sea state) and DLC 6.1 (parked condition under 50-year extreme storm), which are identified in IEC 61400-3-2 as primary drivers for substructure sizing. Table \ref{tab:stress_validation_conditions} presents the metocean conditions for these load cases.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Metocean conditions for structural stress validation load cases.}
+		\label{tab:stress_validation_conditions}
+		\small
+		\begin{tabular}{@{}lcccc@{}}
+			\toprule
+			\textbf{DLC} & \textbf{Wind [m/s]} & \textbf{$H_s$ [m]} & \textbf{$T_p$ [s]} & \textbf{Current [m/s]} \\ \midrule
+			1.6 (Power Production) & 11.4 & 9.1 & 14.0 & 0.29 \\
+			6.1 (Parked Extreme) & 30.7 & 14.4 & 17.0 & 1.55 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	For DLC 1.6, the current framework predicts averaged von Mises stress of 149.67 MPa at base column joints versus 148.6 MPa in the reference study (0.72\% difference). For DLC 6.1, predicted stress is 166 MPa versus 167.9 MPa in the reference (1.13\% difference). Both comparisons yield differences below 1.5\% (Table \ref{tab:stress_comparison_compact}).
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Structural stress validation against independent finite element analysis by Rappe et al.}
+		\label{tab:stress_comparison_compact}
+		\small
+		\begin{tabular}{@{}lccc@{}}
+			\toprule
+			\textbf{Load Case} & \textbf{Current Study [MPa]} & \textbf{Rappe et al. [MPa]} & \textbf{Difference [\%]} \\ \midrule
+			DLC 1.6 & 149.67 & 148.6 & 0.72 \\
+			DLC 6.1 & 166.0 & 167.9 & 1.13 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	These results demonstrate that the ESL methodology combined with the automated force transfer pipeline produces stress magnitudes consistent with full time-domain dynamic finite element analysis. The agreement is achieved despite fundamental differences in methodology: the reference study integrates stress history over the simulation duration, while the current framework extracts loads at a single critical time instant. The consistency indicates that the critical instant selection (maximum tower-base moment) effectively captures the governing stress state for ultimate limit state assessment. The computational cost reduction exceeding two orders of magnitude relative to time-domain dynamic FEA validates the efficiency objective of the framework while maintaining engineering-grade accuracy for preliminary design applications.
+	
+	\section{Results and Analysis}
+	
+	The verification activities presented in Section 3 establish confidence in the integrated simulation framework for predicting structural responses of the OC4 semisubmersible platform. With the framework validated against international benchmarks and independent finite element studies, this section presents the application of the verified workflow to generate a comprehensive parametric dataset, the development of a machine learning surrogate model trained on this dataset, and the extraction of design insights through sensitivity analysis.
+	
+	\subsection{Parametric Dataset Generation}
+	
+	\subsubsection{Sampling Strategy and Design Space Coverage}
+	
+	Latin Hypercube Sampling (LHS) was employed to generate 1,500 geometric configurations spanning $\pm$30\% variation from OC4 baseline values for all continuous design parameters. This sampling methodology ensures uniform coverage of the multidimensional design space while avoiding the exponential growth in sample count associated with full factorial designs. The $\pm$30\% variation range was selected to match the geometric property calculator validation bounds established in Section 3.1, ensuring that mass and inertia calculations remain within the verified accuracy envelope throughout the parametric study.
+	
+	All configurations were subjected to identical typhoon-class environmental loading ($H_s = 15$ m, $T_p = 15$ s, $V_{wind} = 55$ m/s) as specified in Section 2.2, isolating the influence of geometric parameters on structural response while maintaining consistency with the extreme wave verification (DLC 2.5) presented in Section 3.3.
+	
+	\subsubsection{Failure Mode Analysis}
+	
+	Not all sampled configurations successfully completed both simulation stages. Of the 1,500 initial cases, 27 (1.8\%) failed during OpenFAST execution due to excessive pitch angles that violated the small-angle approximation employed in ElastoDyn. These failures occurred predominantly for configurations combining reduced base column radius with increased column heights, which decrease hydrostatic stability and permit large rotational excursions under extreme wave loading. Failed cases were flagged in the database but excluded from subsequent processing.
+	
+	The remaining 1,473 cases with valid OpenFAST outputs were transferred to ANSYS for structural analysis. Of these, 270 cases (18.3\%) failed during SpaceClaim geometry generation. Analysis of failure logs identified three primary failure modes: self-intersecting column geometries resulting from extreme parameter combinations where column radii exceeded offset distances (45\% of failures), brace attachment point definition errors arising from large variations in column spacing (38\% of failures), and Boolean operation failures during constructive solid geometry assembly of complex stiffener configurations (17\% of failures).
+	
+	The final validated dataset comprises 1,203 successfully completed cases, representing an 80\% overall success rate from initial sampling to final structural results. The documented failure modes provide constraint definitions for refining the sampling bounds in future parametric studies.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Dataset generation statistics, computational resources, and failure analysis.}
+		\label{tab:dataset_summary_new}
+		\small
+		\begin{tabular}{@{}lrr@{}}
+			\toprule
+			\textbf{Stage} & \textbf{Count} & \textbf{Failure Rate [\%]} \\ 
+			\midrule
+			Initial LHS samples & 1{,}500 & --- \\
+			OpenFAST failures (pitch divergence) & 27 & 1.8 \\
+			Valid for ANSYS transfer & 1{,}473 & --- \\
+			ANSYS failures (geometry violations) & 270 & 18.3 \\
+			\midrule
+			\textbf{Final validated dataset} & \textbf{1{,}203} & \textbf{19.8}$\%$ \\
+			\midrule
+			\multicolumn{3}{l}{\textit{Computational Resources}} \\
+			OpenFAST compute time [hours] & 67 & --- \\
+			ANSYS structural compute time [hours] & 104 & --- \\
+			Raw simulation data storage [GB] & $\sim$250 & --- \\
+			FEA database storage [GB] & $\sim$400 & --- \\
+			\bottomrule
+		\end{tabular}
+		\begin{tablenotes}
+			\small
+			\item[$^{\rm a}$] Cumulative failure rate: $(27 + 270)/1{,}500 = 19.8\%$.
+		\end{tablenotes}
+	\end{table}
+	Quantitative analysis of failure distributions reveals:
+	\begin{itemize}
+		\item \textbf{Pitch divergence failures} (OpenFAST): Concentrated in configurations with base column radius $<$ 9 m AND upper column height $>$ 28 m, indicating insufficient hydrostatic stability.
+		\item \textbf{Self-intersecting geometry} (ANSYS): Occurred when column radius variations exceeded offset distance constraints (MC\_radius + UC\_radius $>$ distance/2).
+		\item \textbf{Brace attachment errors}: Predominantly in cases with distance $<$ 24 m, where brace connection points fell outside column surfaces.
+		\item \textbf{Boolean operation failures}: Associated with stiffener\_thickness $>$ 0.20 m combined with BC\_thickness $<$ 0.05 m, creating degenerate solid geometry.
+	\end{itemize}
+	These failure mode constraints define the \textit{implicit feasible design space} within which the surrogate model predictions remain valid. Future parametric studies should incorporate these bounds as explicit inequality constraints during sampling.
+	\subsubsection{Dataset Characteristics}
+	
+	Post-processing routines extracted scalar stress and deformation metrics at the predefined joint locations (named selections established during model generation), yielding a compact tabular dataset suitable for machine learning applications. The extracted performance attributes include von Mises stress and total deformation at each of the 30 truss-column intersection joints, along with total structural mass computed from the geometric property calculator.
+	
+	Figure \ref{fig:Stress_Deform_YL1_MC} shows the distribution of structural responses across the 1,203 configurations. The Distribution exhibited left-skewed characteristics for stress and deformation variables, with long tails corresponding to configurations producing elevated structural responses under the extreme loading conditions. This distributional asymmetry reflects the nonlinear relationship between geometric parameters and structural performance, where certain parameter combinations result in disproportionately high stress concentrations at critical joints.
+	\begin{figure}[htbp]
+		\centering
+		\begin{subfigure}[t]{0.8\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{YL1_MC_Stress.png}
+			\caption{Distribution of YL1\_MC stress values}
+		\end{subfigure}
+		
+		\begin{subfigure}[t]{0.8\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{YL1_MC_Deformation.png}
+			\caption{Distribution of YL1\_MC deformation values}
+		\end{subfigure}
+		\caption{Histogram plot of the YL1\_MC scoping point for Stress and Deformation values}
+		\label{fig:Stress_Deform_YL1_MC}
+	\end{figure}
+	
+	\subsection{Machine Learning Surrogate Model}
+	
+	\subsubsection{Conditional Autoencoder Architecture}
+	
+	A Conditional Autoencoder (CAE) was implemented using the AIXD (AI-eXtended Design) library \cite{AIXD} to establish bidirectional mappings between the design parameter space and structural performance space. The CAE architecture comprises an encoder network that compresses design inputs into a compact latent representation and a decoder network that reconstructs design parameters from the concatenation of performance attributes and latent variables.
+	
+	\textbf{Design Parameter Space:} The design parameter vector $\mathbf{x} \in \mathbb{R}^{21}$ encompasses geometric variables derived from the OC4 platform parameterization:
+	
+	\begin{itemize}
+		\item \textit{Main column geometry:} MC\_radius, MC\_height , MC\_thickness 
+		\item \textit{Upper column geometry:} UC\_radius , UC\_height , UC\_thickness 
+		\item \textit{Base column geometry:} BC\_radius , BC\_height, BC\_thickness 
+		\item \textit{Structural details:} Stiffener\_thickness , offset distance 
+		\item \textit{Connecting members:} Cross-section type (categorical: circular tube, solid circle, square, I-shape), cross-sectional area scaling factor (0.85--1.15)
+	\end{itemize}
+	
+	\textbf{Performance Attribute Space:} The performance vector $\mathbf{y} \in \mathbb{R}^{7}$ comprises structural responses at critical connection interfaces:
+	
+	\begin{itemize}
+		\item \textit{Global response:} Total structural mass (kg)
+		\item \textit{Stress responses:} Von Mises stress at YL1\_MC, YL2\_MC, and YL3\_MC joints (MPa)
+		\item \textit{Deformation responses:} Total deformation at YL1\_MC, YL2\_MC, and YL3\_MC joints (m)
+	\end{itemize}
+	
+	These Y-pontoon to main column connection interfaces were selected as output locations due to their role as primary load transfer paths, where stress concentrations are most pronounced under combined environmental loading.
+	
+	The latent space $\mathbf{z} \in \mathbb{R}^{120}$ captures degrees of freedom not directly observable through design-performance relationships. During training, the latent space is regularized to approximate a standard normal distribution, enabling structured sampling for generative applications in inverse design.
+	
+	\subsubsection{Architecture Selection}
+	
+	The neural network architecture was determined through systematic comparison of five candidate configurations, evaluating training efficiency and generalization performance on held-out validation data. Table \ref{tab:architecture_comparison} presents the evaluated configurations.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Neural network architecture comparison for surrogate model selection.}
+		\label{tab:architecture_comparison}
+		\resizebox{\textwidth}{!}{%
+			\begin{tabular}{@{}lccc@{}}
+				\toprule
+				\textbf{Hidden Layer Configuration} & \textbf{Training Time (s)} & \textbf{Validation Loss} & \textbf{Forward MRE (\%)} \\ \midrule
+				{[}192, 384, 512, 384, 192{]} & 3,100 & 0.04 & 9.52 \\
+				{[}384, 384, 768, 384, 384{]} & 3,400 & 0.38 & 14.21 \\
+				{[}256, 512, 512, 256{]} & 2,800 & 0.08 & 12.33 \\
+				{[}384, 512, 1024, 1536, 1024, 512, 384{]} & 5,400 & 0.05 & 8.94 \\
+				{[}128, 256, 384, 256, 128{]} & 2,200 & 0.12 & 15.67 \\
+				\bottomrule
+			\end{tabular}%
+		}
+	\end{table}
+	
+	The configuration [192, 384, 512, 384, 192] was selected based on the combination of low validation loss (0.04) and moderate training duration (3,100 s). The symmetric encoder-decoder structure processes inputs through progressively expanding hidden dimensions to a bottleneck layer (512 neurons), then contracts through mirrored dimensions to the output layer.
+	
+	Hidden layers employ Leaky Rectified Linear Unit (Leaky ReLU) activation with negative slope coefficient $\alpha = 0.01$:
+	\begin{equation}
+		f(x) = \begin{cases} x & \text{if } x > 0 \\ \alpha x & \text{if } x \leq 0 \end{cases}
+	\end{equation}
+	Continuous output heads utilize Sigmoid activation to constrain predictions within the normalized [0, 1] range, while categorical output heads employ identity activation for classification logits.
+	
+	\subsubsection{Training Protocol}
+	
+	Model training employed the Adam optimizer with learning rate $\eta = 0.001$ and moment decay rates $\beta_1 = 0.9$, $\beta_2 = 0.999$. The composite loss function combines Mean Squared Error for continuous attributes and Categorical Cross-Entropy for discrete variables:
+	\begin{equation}
+		\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2, \quad
+		\mathcal{L}_{\text{CCE}} = -\sum_{i=1}^{n} \sum_{c=1}^{C} y_{i,c} \log(\hat{p}_{i,c})
+	\end{equation}
+	
+	The 1,203 validated configurations were partitioned into training (80\%, 962 cases), validation (10\%, 120 cases), and test (10\%, 121 cases) subsets. Continuous variables underwent min-max normalization to the [0, 1] interval; categorical variables were integer-encoded. Training employed batch size 32 with early stopping (patience 28 epochs) to prevent overfitting, terminating at epoch 103 with final validation loss of 0.027.
+	
+	\subsubsection{Model Performance}
+	
+	\textbf{Forward Prediction:} The encoder maps design parameters to performance predictions with Mean Relative Error (MRE) of 2.2\% on the test set. Table \ref{tab:forward_performance} presents attribute-wise prediction accuracy.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Forward prediction error by performance attribute on held-out test set.}
+		\label{tab:forward_performance}
+		\small
+		\begin{tabular}{@{}lcc@{}}
+			\toprule
+			\textbf{Performance Attribute} & \textbf{Mean Error (\%)} & \textbf{Max Error (\%)} \\ \midrule
+			Structural Mass & 1.8 & 7.2 \\
+			YL1\_MC Stress & 2.4 & 9.1 \\
+			YL2\_MC Stress & 2.6 & 8.7 \\
+			YL3\_MC Stress & 2.8 & 10.3 \\
+			YL1\_MC Deformation & 1.9 & 6.8 \\
+			YL2\_MC Deformation & 2.1 & 7.4 \\
+			YL3\_MC Deformation & 2.3 & 8.1 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\textbf{Inverse Prediction:} The decoder reconstructs design parameters from performance attributes with MRE of 2.6\% for continuous parameters. Confusion matrices for categorical variables indicated zero misclassification errors on the test set.
+	
+	\textbf{Spatial Error Distribution:} Within the central region of the design space (parameters within $\pm$10\% of baseline values, comprising approximately 85\% of configurations), prediction errors remained below 3\% for all outputs. Elevated errors at parameter domain boundaries reflect decreased training data density in these regions.
+	
+	\textbf{Computational Speedup:} Single-configuration inference executes in approximately 1 millisecond on GPU hardware. Batch evaluation of 1,000 configurations completes in under 1 second, corresponding to speedup of approximately $1.8 \times 10^5$ relative to the automated OpenFAST-ANSYS pipeline and $2.9 \times 10^5$ relative to manual workflow execution.
+	
+	\subsection{Design Space Sensitivity Analysis}
+	
+	Global sensitivity analysis was conducted using automatic differentiation to compute the sensitivity matrix $\mathbf{S} \in \mathbb{R}^{d_y \times d_x}$, where each entry $S_{ij} = \partial \hat{y}_i / \partial x_j$ quantifies the influence of design parameter $j$ on performance output $i$. Sensitivity evaluation was performed across 500 randomly sampled configurations to characterize parameter importance variation throughout the design space.
+	
+	\subsubsection{Structural Mass Sensitivity}
+	
+	Main column radius (MC\_radius) exhibited the highest sensitivity magnitude for structural mass, approximately 5 times greater than main column thickness and exceeding 15 times that of other geometric parameters. This relationship is consistent with the theoretical mass-radius dependency for thin-walled cylindrical structures ($m \propto r^2 t$). Wall thickness parameters exhibited secondary influence, while connecting member properties showed minimal sensitivity, reflecting their small contribution to total platform mass.
+	
+	\subsubsection{Stress Response Sensitivity}
+	
+	Stress response at YL-MC connection interfaces exhibited a distinct sensitivity hierarchy:
+	
+	\begin{enumerate}
+		\item Main column thickness (MC\_thickness): highest magnitude, approximately 3.5$\times$ greater than MC\_radius
+		\item Main column radius (MC\_radius): secondary influence
+		\item Offset distance: tertiary influence
+		\item Column heights: minimal sensitivity
+	\end{enumerate}
+	
+	The dominance of wall thickness is consistent with beam theory, where section modulus governing bending stress capacity scales linearly with thickness for thin-walled sections. Categorical sensitivity analysis indicated elevated stress associated with square cross-sections relative to circular profiles, attributable to stress concentration factors at angular discontinuities.
+	
+	\subsubsection{Deformation Response Sensitivity}
+	
+	Deformation response exhibited patterns distinct from stress:
+	
+	\begin{enumerate}
+		\item Column heights (MC\_height, UC\_height): highest sensitivity with positive correlation
+		\item Base column radius (BC\_radius): secondary influence with negative correlation
+		\item Wall thickness parameters: tertiary influence
+	\end{enumerate}
+	
+	The positive sensitivity of column heights is consistent with cantilever deflection theory, where deflection scales with length cubed. The negative sensitivity of base column radius reflects increased moment of inertia constraining displacements.
+	
+	\subsubsection{Parameter Importance Summary}
+	
+	Table \ref{tab:sensitivity_summary} summarizes the relative sensitivity rankings, indicating that different design parameters govern different performance objectives. Mass optimization is controlled primarily by main column radius, stress management requires attention to wall thickness, and deformation control depends on column height specification. This differentiation implies that multi-objective optimization requires coordinated adjustment across distinct sensitivity hierarchies.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Parameter sensitivity ranking by performance attribute category.}
+		\label{tab:sensitivity_summary}
+		\small
+		\begin{tabular}{@{}llll@{}}
+			\toprule
+			\textbf{Rank} & \textbf{Structural Mass} & \textbf{Stress Response} & \textbf{Deformation Response} \\ \midrule
+			1 & MC\_radius & MC\_thickness & MC\_height / UC\_height \\
+			2 & MC\_thickness & MC\_radius & BC\_radius \\
+			3 & UC\_radius & Cross-section type & MC\_thickness \\
+			4 & BC\_radius & Distance & Cross-section type \\
+			5 & Distance & UC\_thickness & UC\_thickness \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\subsection{Design Configuration Comparison}
+	
+	To demonstrate practical utility of the trained surrogate model, the CAE decoder was deployed to generate optimized platform configurations from specified performance targets. Multiple design candidates were generated through latent space sampling, with final selection based on reconstruction accuracy via round-trip encoder verification. The configuration achieving lowest average reconstruction error was designated the Structural-Effective Model, representing geometry optimized for structural performance under typhoon-class loading.
+	
+	\subsubsection{Comparison with Baseline Configuration}
+	
+	Table \ref{tab:structural_vs_baseline_dim} compares the Structural-Effective Model with the OC4 baseline. The generated design exhibits reduced column diameters (BC\_radius reduced by 0.97 m), slightly decreased heights, and increased stiffener thickness (+0.016 m) and UC wall thickness (+0.006 m). These modifications reduce structural mass while maintaining acceptable stress and deformation responses under extreme loading, consistent with the sensitivity analysis findings that identified wall thickness as the primary stress control parameter.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Comparison of baseline and structural-effective model parameters.}
+		\label{tab:structural_vs_baseline_dim}
+		\small
+		\begin{tabular}{@{}lrrr@{}}
+			\midrule
+			\textbf{Parameter} & \textbf{Baseline} & \textbf{Structural-Effective} & \textbf{Difference} \\ \midrule
+			MC\_radius (m) & 3.25 & 3.094 & $-$0.156 \\
+			MC\_height (m) & 32 & 31.543 & $-$0.457 \\
+			MC\_thickness (m) & 0.03 & 0.03 & 0 \\
+			Distance (m) & 28.87 & 28.142 & $-$0.728 \\
+			UC\_radius (m) & 6 & 5.667 & $-$0.333 \\
+			UC\_height (m) & 26 & 25.534 & $-$0.466 \\
+			UC\_thickness (m) & 0.06 & 0.066 & +0.006 \\
+			BC\_radius (m) & 12 & 11.032 & $-$0.968 \\
+			BC\_height (m) & 6 & 5.991 & $-$0.009 \\
+			BC\_thickness (m) & 0.06 & 0.054 & $-$0.006 \\
+			Stiffener\_thickness (m) & 0.16 & 0.176 & +0.016 \\
+			Scale factor & 1 & 1.08 & +0.08 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	Figure \ref{fig:structural_vs_baseline_3d} presents the three-dimensional comparison, illustrating the geometric variations in column configurations and bracing arrangements.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\textwidth]{structural_baseline_dimensions.png}
+		\caption{Comparison between the Structural-Effective Model (blue) and OC4 Baseline Model (purple).}
+		\label{fig:structural_vs_baseline_3d}
+	\end{figure}
+	
+	\subsubsection{Comparison with Cost-Effective Configuration}
+	
+	A comparative assessment was conducted between the Structural-Effective Model and a Cost-Effective Model, which prioritizes material efficiency over structural performance. Table \ref{tab:structural_vs_cost_dim} presents the parameter comparison.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Comparison of cost-effective and structural-effective model parameters.}
+		\label{tab:structural_vs_cost_dim}
+		\small
+		\begin{tabular}{@{}lrrr@{}} % Changed from lccc to lrrr for numeric alignment
+			\toprule
+			\textbf{Parameter} & \textbf{Baseline} & \textbf{Structural-Effective} & \textbf{Difference} \\ 
+			\midrule
+			MC\_radius (m) & 3.324 & 3.094 & $-$0.230 \\
+			MC\_height (m) & 28.273 & 31.543 & +3.270 \\
+			MC\_thickness (m) & 0.027 & 0.03 & +0.003 \\
+			Distance (m) & 26.076 & 28.142 & +2.066 \\
+			UC\_radius (m) & 5.807 & 5.667 & $-$0.140 \\
+			UC\_height (m) & 21.974 & 25.534 & +3.560 \\
+			UC\_thickness (m) & 0.066 & 0.066 & 0 \\
+			BC\_radius (m) & 10.918 & 11.032 & +0.114 \\
+			BC\_height (m) & 6.417 & 5.991 & $-$0.426 \\
+			Stiffener\_thickness (m) & 0.172 & 0.176 & +0.004 \\
+			Cross-section & I-Shaped & Circular Tube & -- \\
+			Material & Structural Steel & Gray Cast Iron & -- \\
+			Scale factor & 0.946 & 1.08 & +0.134 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	The Structural-Effective Model features increased column heights (+3.3 m MC, +3.6 m UC), larger offset distance (+2.1 m), and thicker walls, concentrating material at stress-critical locations. The Cost-Effective Model employs reduced heights, I-shaped bracing cross-sections, and structural steel to minimize material costs while accepting higher deformation tolerances. Figure \ref{fig:structural_vs_cost_3d} illustrates these geometric differences.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\textwidth]{SE_CE.png}
+		\caption{Comparison between the Structural-Effective Model (blue) and Cost-Effective Model (red).}
+		\label{fig:structural_vs_cost_3d}
+	\end{figure}
+	
+	Both configurations represent viable solutions within the validated design space, demonstrating that the CAE surrogate enables rapid exploration of trade-offs between structural performance and material efficiency—computations requiring milliseconds versus hours for traditional FEA.
+	%================================================================================
+	\section{Discussion}
+	\subsection{Framework Verification and Methodological Implications}
+	
+	The multi-level verification campaign presented in Section 3 establishes the credibility of the integrated simulation framework across distinct computational domains. Dynamic response verification against the OC4 Phase II benchmark—encompassing free-decay tests (DLC 1.3), stochastic wave response (DLC 2.2), extreme sea states (DLC 2.5), and transfer function characterization (DLC 2.6)—confirms that the OpenFAST implementation accurately captures platform eigenfrequencies, damping characteristics, and wave-structure interaction phenomena. Agreement with results from five independent institutions across drift, wave-frequency, and structural response regimes is particularly significant, as errors in hydrodynamic load prediction would propagate through the Equivalent Static Load methodology and manifest as systematic bias in stress predictions.
+	
+	The geometric property validation, achieving average errors below 9\% across the $\pm$30\% scaling range, ensures consistent mass and inertia representation between the dynamic simulation domain (OpenFAST) and the static structural analysis domain (Ansys). This consistency is essential for the ESL methodology, where inertial loads computed from platform accelerations must correspond to the same mass distribution employed in the finite element model. The mesh convergence study establishes discretization independence at approximately 25,000 elements with 0.35\% relative difference, confirming that numerical errors from spatial discretization do not compromise the physical accuracy achieved through hydrodynamic verification.
+	
+	The end-to-end stress validation against Rappe et al. \cite{FEA_Verification}, yielding differences below 1.2\% for governing load cases DLC 1.6 and 6.1, provides the most direct confirmation that the integrated framework produces engineering-grade predictions. This agreement is achieved despite fundamental methodological differences: the reference study employs time-domain dynamic finite element analysis integrating stress history over the simulation duration, whereas the present framework extracts loads at a single critical time instant. The consistency indicates that the critical instant selection criterion—maximum tower-base overturning moment—effectively identifies the governing stress state for ultimate limit state assessment.
+	
+	However, this quasi-static approximation introduces inherent limitations that circumscribe the framework's applicability. The ESL method captures peak stress magnitudes but neglects load history effects essential for fatigue damage assessment, which requires full time-series extraction and rainflow cycle counting per IEC 61400-3-2 \cite{IEC61400}. Furthermore, the single critical instant extraction based on maximum tower-base moment may not capture other failure modes governed by different load components, such as maximum base shear or combined bending-torsion interactions. Extension to fatigue analysis would necessitate processing complete load histories rather than single time instants, substantially increasing computational and storage requirements but enabling damage accumulation calculations using appropriate S-N curves.
+	
+	\subsection{Dataset Characteristics and Surrogate Model Performance}
+	
+	The 80\% overall success rate (1,203 validated configurations from 1,500 initial samples) is acceptable for machine learning applications, as the Latin Hypercube Sampling methodology ensures that successfully completed cases maintain representative coverage of the multidimensional design space. The documented failure modes—OpenFAST pitch divergence (1.8\%) and Ansys geometry violations (18.3\%)—provide valuable constraint definitions for future parametric studies. Specifically, configurations combining reduced base column radius with increased column heights exhibit insufficient hydrostatic stability under extreme wave loading, while extreme parameter combinations produce self-intersecting geometries that cannot be processed by the CAD kernel. These failure boundaries implicitly define the feasible design space within which the surrogate model predictions remain valid.
+	
+	The Conditional Autoencoder achieves prediction accuracies of 2.2\% mean relative error for forward mapping (design parameters to structural performance) and 2.6\% for inverse mapping (performance targets to design parameters), with computational speedup exceeding five orders of magnitude relative to the automated simulation pipeline. This performance enables applications that would be computationally prohibitive with traditional finite element analysis: real-time structural assessment during conceptual design iterations, uncertainty quantification through Monte Carlo simulation requiring thousands of evaluations, and systematic exploration of multi-objective trade-offs between competing design criteria.
+	
+	The sensitivity analysis provides actionable design guidance by quantifying parameter importance hierarchies for different performance objectives. The finding that main column radius dominates structural mass (5 times more influential than secondary parameters), wall thickness governs stress response (3.5 times higher sensitivity than geometry), and column heights control deformation behavior enables targeted optimization strategies that adjust parameters according to their influence on specific objectives. The design configuration comparisons demonstrate that the surrogate model generates physically meaningful variations: the Structural-Effective Model concentrates material at stress-critical locations through increased wall thickness and stiffener dimensions, while the Cost-Effective Model reduces heights and employs I-shaped bracing to minimize material volume while accepting higher deformation tolerances.
+	
+	Notwithstanding these capabilities, the surrogate model exhibits reduced accuracy at design space boundaries where training data density decreases. Within the central region ($\pm$10\% of baseline values), prediction errors remain below 3\% for all outputs, but elevated errors at parameter extremes reflect the fundamental limitation that interpolation-based models cannot reliably extrapolate beyond their training distribution. Extension beyond the $\pm$30\% variation range would require additional training data generation and re-verification of the geometric property calculator at the expanded bounds. Additionally, the fixed hydrodynamic coefficient database employed across all geometric variations introduces approximation errors, as added mass and radiation damping coefficients depend on submerged geometry. While trends remain physically consistent within the validated range, automated regeneration of hydrodynamic databases using open-source boundary element solvers such as Capytaine or NEMOH would improve accuracy for configurations deviating substantially from the baseline geometry.
+	
+	\subsection{Regional Applicability and Environmental Loading Considerations}
+	
+	The typhoon-class design conditions employed in this study ($H_s = 15$ m, $T_p = 15$ s, $V_{wind} = 55$ m/s) represent Category 5 intensity based on South China Sea climatology and exceed the 50-year return period values typically adopted for North Atlantic offshore wind installations. This selection reflects the environmental severity characteristic of the East Vietnamese Sea, where tropical cyclone exposure necessitates design margins substantially greater than those employed in European practice. The JONSWAP spectrum with peak enhancement factor $\gamma = 3.3$ accounts for fetch-limited wave development characteristic of typhoon conditions, following DNV-RP-C205 guidelines for the dimensionless parameter $T_p/\sqrt{H_s}$ within the recommended validity range \cite{DNVRPC205}.
+	
+	The framework's verification against extreme wave conditions (DLC 2.5: $H_s = 15$ m, $T_p = 19.2$ s) establishes confidence in load predictions under sea states directly comparable to those employed in dataset generation. However, the application of uniform environmental conditions across all 1,203 configurations, while ensuring dataset consistency for comparative analysis, limits the surrogate model's generalization to alternative metocean scenarios. Training data augmentation incorporating multiple sea states representing operational, extreme, and survival conditions would enhance model robustness for comprehensive design assessment across the full range of environmental exposure.
+	
+	\subsection{Pathways for Framework Enhancement}
+	
+	The current framework addresses ultimate limit state assessment but does not capture fatigue damage, which governs component lifetime in operational conditions. Adding fatigue analysis would require extracting complete load time histories (rather than single peak instants) and applying rainflow cycle counting with appropriate S-N curves per IEC 61400-3-2 \cite{IEC61400}. This increases computational cost but could be managed by limiting extraction to damage-critical joints identified from preliminary screening.
+	
+	The fixed hydrodynamic database applied across all geometric variations introduces approximation errors for configurations that differ substantially from the baseline. Implementing automated coefficient regeneration using open-source boundary element solvers (Capytaine, NEMOH) would maintain hydrodynamic consistency as geometry varies, improving accuracy without requiring commercial software licenses.
+	
+	Additional practical improvements include expanding critical instant extraction to capture multiple failure modes (maximum base shear, combined bending-torsion) rather than tower-base moment alone, and validating predictions against wave tank test data to complement the code-to-code verification presented here. The fast surrogate model also enables multi-objective optimization algorithms that would be impractical with direct finite element evaluation, supporting systematic trade-off analysis between structural performance, material cost, and manufacturing complexity.
+	
+	
+	%================================================================================
+	\section{Conclusions}
+	
+	This research has developed and verified a computational framework integrating automated simulation to create a mid-fidelity dataset and develop a machine learning model for rapid structural assessment of floating offshore wind turbine platforms. The methodology successfully couples mid-fidelity OpenFAST dynamic analysis with high-fidelity Ansys finite element analysis through an Equivalent Static Load approach, validated against international benchmarks and independent finite element studies.
+	
+	Key achievements include:
+	
+	\begin{enumerate}
+		\item \textbf{Verified simulation framework:}  Validation against OC4 Phase II benchmarks across nine design load cases establishes confidence in dynamic response prediction (platform natural frequencies, damping characteristics, wave-structure interaction). Geometric property calculations achieve <9\% average error, mesh convergence is established at 0.35\% relative difference, and structural stress predictions agree with independent FEA within 1.2\%.
+		
+		\item \textbf{Automated high-throughput capability:} Python-based orchestration manages the complete workflow from parameter generation through OpenFAST batch execution to Ansys parametric analysis, reducing manual setup time. The framework successfully processes large-scale parametric studies with documented failure modes and quality metrics.
+		
+		\item \textbf{mid-fidelity dataset generation:} Latin Hypercube Sampling combined with extreme typhoon loading conditions produces 1,203 validated platform configurations capturing diverse structural responses at critical joints. The dataset enables machine learning applications while maintaining physical consistency with verified simulation models.
+		
+		\item \textbf{Accurate surrogate model:} Conditional Autoencoder achieves 2.2\% mean relative error for performance prediction and 2.6\% for design parameter reconstruction, with computational speedup  relative to traditional analysis. This enables real-time design exploration and optimization previously infeasible with conventional finite element methods.
+		
+	\end{enumerate}
+	
+	The integrated framework addresses the computational bottleneck in traditional FOWT structural design by combining the efficiency of mid-fidelity dynamic simulation, the resolution of finite element analysis, and the speed of machine learning surrogates. Verification and validation establish credibility for preliminary design applications, while documented limitations inform appropriate use cases and future development priorities.
+	
+	For offshore wind deployment in typhoon-prone regions such as the South China Sea, this methodology enables rapid assessment of platform configurations under extreme environmental conditions, supporting cost-effective optimization and risk-informed decision-making during conceptual design phases. Future work should address fatigue analysis through full load-history integration, implement automated hydrodynamic database recalculation for improved geometric scaling, and validate predictions against physical model test data.
+	
+	%================================================================================
+	\section*{Acknowledgments}
+	We acknowledge Ho Chi Minh City University of Technology (HCMUT), VNU-HCM for supporting this study.
+	
+	%================================================================================
+	\begin{thebibliography}{99}
+		
+		\bibitem{Robertson2014}
+		A. Robertson \textit{et al.}, ``Definition of the Semisubmersible Floating System for Phase II of OC4,'' NREL/TP-5000-60601, National Renewable Energy Laboratory, Golden, CO, USA, 2014. DOI: \href{https://doi.org/10.2172/1155123}{10.2172/1155123}
+		
+		\bibitem{OpenFAST}
+		NREL, ``OpenFAST Documentation,'' National Renewable Energy Laboratory, \url{https://openfast.readthedocs.io/}. Accessed: January 2025.
+		
+		\bibitem{StaticEquivMonopile}
+		A. J. Romero-Monzón, N. Tarrats-Saugnac, and F. M. Gonzalez-Longatt, ``Can a Simple Static-Equivalent Model Be Used to Predict Major Trends in the Dynamic Structural Response of Monopile Offshore Wind Turbines?'' \textit{Renewable Energy}, vol. 202, pp. 473--487, 2023. DOI: \href{https://doi.org/10.1016/j.renene.2022.11.063}{10.1016/j.renene.2022.11.063}
+		
+		\bibitem{AIXD}
+		ETH Zurich, ``AIXD: AI-eXtended Design Library,'' \url{https://aixd.ethz.ch/}. Accessed: December 2024.
+		
+		\bibitem{DNVRPC205}
+		DNV GL, ``DNV-RP-C205: Environmental Conditions and Environmental Loads,'' Recommended Practice, Det Norske Veritas, Høvik, Norway, 2019.
+		
+		\bibitem{FEA_Verification}
+		V. Rappe, A. Kementzetzidis, F. Pisanò, and A. V. Metrikine, ``An Engineering Method for Structural Analysis of Semisubmersible Floating Offshore Wind Turbine Substructures,'' \textit{Journal of Marine Science and Engineering}, vol. 13, no. 1, p. 1630, 2025. DOI: \href{https://doi.org/10.3390/jmse13010060}{10.3390/jmse13010060}
+		
+		\bibitem{IEC61400}
+		International Electrotechnical Commission, ``IEC 61400-3-2: Wind Energy Generation Systems -- Part 3-2: Design Requirements for Floating Offshore Wind Turbines,'' IEC Standard, Geneva, Switzerland, 2019.
+		
+		\bibitem{Barooni2023}
+		M. Barooni, T. Ashuri, D. Velioglu Sogut, S. Wood, and S. Ghaderpour Taleghani, ``Floating Offshore Wind Turbines: Current Status and Future Prospects,'' \textit{Energies}, vol. 16, no. 1, p. 2, 2023.
+		
+		\bibitem{Mazarakos2024}
+		T. P. Mazarakos and S. A. Mavrakos, ``Wave-Current Interaction Effects on the OC4 DeepCwind Semi-Submersible Floating Offshore Wind Turbine,'' \textit{Journal of Marine Science and Engineering}, vol. 12, no. 9, p. 1509, 2024.
+		
+		\bibitem{Jonkman2009}
+		J. M. Jonkman, ``Dynamics Modeling and Loads Analysis of an Offshore Floating Wind Turbine,'' Ph.D. dissertation, Department of Aerospace Engineering Sciences, University of Colorado, Boulder, CO, USA, 2009.
+		
+		\bibitem{Hersbach2020ERA5}
+		H. Hersbach \textit{et al.}, ``The ERA5 Global Reanalysis,'' \textit{Quarterly Journal of the Royal Meteorological Society}, vol. 146, no. 730, pp. 1999-2049, 2020.
+		
+	\end{thebibliography}
+	
+\end{document}
